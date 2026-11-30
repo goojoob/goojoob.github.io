@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "titleESP": "Creación",
+        "titleENG": "Create",
+        "subtitleESP": "Controla las repeticiones de rutinas en tu vida",
+        "subtitleENG": "Control the repetitions of routines in your life",
+        "bodyESP": "En tu día a día, aparecen rutinas que se repiten con el tiempo. Con Cycle podrás tomar el control de dichas rutinas y ver cómo evolucionan. Clasifica cada rutina con un icono y un color.",
+        "bodyENG": "In your day to day, routines appear that are repeated over time. With Cycle you can take control of these routines and see how they evolve. Classify each routine with an icon and a color.",
+        "img": "https://goojoob.dev/json/Cycle/img/Cycle01.jpg",
+        "color1": "#F69375",
+        "color2": "#FAAB95"
+    },
+    {
+        "id": 2,
+        "titleESP": "Iteración",
+        "titleENG": "Iteration",
+        "subtitleESP": "Añade ciclos cuando se repita la rutina",
+        "subtitleENG": "Add cycles when routine is repeated",
+        "bodyESP": "Cada vez que la rutina original se repita, añade un nuevo ciclo. Guarda una descripción de cada ciclo para documentar el progreso de la rutina y poder consultar iteraciones pasadas.",
+        "bodyENG": "Every time the original routine is repeated, add a new cycle. Save a description of each cycle to document the progress of the routine and to be able to refer to past iterations.",
+        "img": "https://goojoob.dev/json/Cycle/img/Cycle02.jpg",
+        "color1": "#9A4251",
+        "color2": "#B16B7A"
+    },
+    {
+        "id": 3,
+        "titleESP": "Estadísticas",
+        "titleENG": "Statistics",
+        "subtitleESP": "Observa como la rutina evoluciona con el tiempo",
+        "subtitleENG": "See how the routine evolves over time",
+        "bodyESP": "Podrás hacer seguimiento de la rutina en el tiempo. Compara su evolución mes a mes y año a año. Observa gráficas detalladas del progreso de la rutina.",
+        "bodyENG": "You will be able to track the routine over time. Compare its evolution month by month and year by year. See detailed charts of routine progress.",
+        "img": "https://goojoob.dev/json/Cycle/img/Cycle03.jpg",
+        "color1": "#D1816F",
+        "color2": "#DDA590"
+    },
+    {
+        "id": 4,
+        "titleESP": "Futuro",
+        "titleENG": "Future",
+        "subtitleESP": "¿Cuándo es la próxima iteración?",
+        "subtitleENG": "When is the next iteration?",
+        "bodyESP": "Cuando hay suficiente información registrada de la rutina, podrás consultar cuál será una posible fecha para la futura iteración. Así estarás prevenid@ para cuando vuelva a ocurrir.",
+        "bodyENG": "When there is enough information about the routine, you can see what a possible date will be for the future iteration. This way you will be prepared for when it happens again.",
+        "img": "https://goojoob.dev/json/Cycle/img/Cycle04.jpg",
+        "color1": "#F69375",
+        "color2": "#FAAB95"
+    }
+]

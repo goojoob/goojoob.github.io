@@ -1,0 +1,41 @@
+[
+    {
+        "id": 1,
+        "titleESP": "Recommendator",
+        "titleENG": "Recommendator",
+        "subtitleESP": "Basado en los potentes modelos de Inteligencia Artificial",
+        "subtitleENG": "Based on Artificial Intelligence’s powerful models",
+        "bodyESP": "Obtén recomendaciones sobre tus gustos musicales, de cine, lectura o videojuegos gracias a las potentes herramientas de Inteligencia Artificial.",
+        "bodyENG": "Get recommendations about your musical, film, reading or video game tastes thanks to the powerful Artificial Intelligence tools.",
+        "img": "Man",
+        "color1": "#F69375",
+        "color2": "#FAAB95",
+        "isSystemIcon": false
+    },
+    {
+        "id": 2,
+        "titleESP": "Peticiones",
+        "titleENG": "Request",
+        "subtitleESP": "La app incluye 10 peticiones de recomendaciones",
+        "subtitleENG": "The app includes 10 requests for recommendations",
+        "bodyESP": "Una vez agotadas las 10 peticiones de recomendaciones, puedes adquirir más en la tienda de la app. Las peticiones se adquieren en paquetes de 25, por lo que éstas 25 se sumarán a las que tengas actualmente.",
+        "bodyENG": "Once the 10 requests for recommendations are over, you can purchase more in the app store. These requests are purchased in packages of 25, so these 25 will be added to the ones you currently have.",
+        "img": "cart",
+        "color1": "#9A4251",
+        "color2": "#B16B7A",
+        "isSystemIcon": true
+    },
+    {
+        "id": 3,
+        "titleESP": "Guarda",
+        "titleENG": "Save",
+        "subtitleESP": "Guarda tus recomendaciones favoritas",
+        "subtitleENG": "Save your favorite recommendations",
+        "bodyESP": "Podrás almacenar en tu teléfono las recomendaciones que te ofrece la IA para tenerlas siempre a mano.",
+        "bodyENG": "You can store the recommendations that the AI ​​offers you on your phone so that you always have them at hand.",
+        "img": "list.dash.header.rectangle",
+        "color1": "#D1816F",
+        "color2": "#DDA590",
+        "isSystemIcon": true
+    }
+]

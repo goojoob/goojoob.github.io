@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap de Cine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141418;
+    --surface2: #1c1c22;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e6e0;
+    --muted: #7a7870;
+    --accent-gold: #c9a84c;
+    --accent-warm: #e8734a;
+    --accent-cool: #6b9cc3;
+    --accent-green: #7db87a;
+    --accent-purple: #a87db8;
+    --accent-rose: #c97d8f;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s ease forwards;
+  }
+
+  .hero-stats {
+    display: inline-flex;
+    gap: 40px;
+    padding: 20px 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s ease forwards;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,15,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 0.6s 1s ease forwards;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-extras {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    margin-left: 0;
+  }
+
+  .search-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    width: 180px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent-gold);
+  }
+
+  .search-input::placeholder { color: var(--muted); }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    padding: 24px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-warm));
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .progress-count {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--accent-gold);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* PART HEADER */
+  .part-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 60px 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .part-header:first-child {
+    margin-top: 0;
+  }
+
+  .part-number {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .part-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* PHASE */
+  .phase {
+    margin-bottom: 36px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .phase.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .phase-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    line-height: 1;
+    opacity: 0.4;
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .phase-info {
+    flex: 1;
+  }
+
+  .phase-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .phase-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  /* FILM GRID */
+  .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+
+  /* FILM CARD */
+  .film-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    user-select: none;
+  }
+
+  .film-card:hover {
+    border-top-color: rgba(201,168,76,0.3);
+    border-right-color: rgba(201,168,76,0.3);
+    border-bottom-color: rgba(201,168,76,0.3);
+    background: var(--surface2);
+    transform: translateY(-1px);
+  }
+
+  .film-card.watched {
+    opacity: 0.45;
+  }
+
+  .film-card.watched::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    background: var(--accent-gold);
+    color: var(--bg);
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  .film-num {
+    display: none;
+  }
+
+  .film-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .film-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .film-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .film-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .film-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 6px;
+    border: 1px solid transparent;
+  }
+
+  /* ESSENTIAL / CORONA */
+  .film-card.essential {
+    box-shadow: 0 0 12px rgba(201,168,76,0.08);
+  }
+  .film-card.essential:hover {
+    box-shadow: 0 0 16px rgba(201,168,76,0.15);
+  }
+  .film-card.essential .film-title {
+    color: var(--accent-gold);
+  }
+
+  /* OPCIONAL / CINEMATECA */
+  .film-card.opcional {
+    border-style: dashed;
+    opacity: 0.6;
+  }
+  .film-card.opcional::before {
+    content: 'Cinemateca';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: var(--font-body);
+  }
+  .film-card.opcional:hover {
+    opacity: 0.85;
+  }
+
+  /* HIDDEN CLASS */
+  .hidden { display: none !important; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px;
+    color: var(--muted);
+    font-style: italic;
+    display: none;
+  }
+
+  /* BADGE COLORS PER PART */
+  [data-part="1"] .film-tag { background: rgba(107,156,195,0.12); color: var(--accent-cool); border-color: rgba(107,156,195,0.3); }
+  [data-part="2"] .film-tag { background: rgba(232,115,74,0.12); color: var(--accent-warm); border-color: rgba(232,115,74,0.3); }
+  [data-part="3"] .film-tag { background: rgba(201,168,76,0.12); color: var(--accent-gold); border-color: rgba(201,168,76,0.3); }
+  [data-part="4"] .film-tag { background: rgba(168,125,184,0.12); color: var(--accent-purple); border-color: rgba(168,125,184,0.3); }
+  [data-part="5"] .film-tag { background: rgba(201,125,143,0.12); color: var(--accent-rose); border-color: rgba(201,125,143,0.3); }
+  [data-part="6"] .film-tag { background: rgba(107,156,195,0.12); color: var(--accent-cool); border-color: rgba(107,156,195,0.3); }
+  [data-part="7"] .film-tag { background: rgba(125,184,122,0.12); color: var(--accent-green); border-color: rgba(125,184,122,0.3); }
+
+  /* LEFT ACCENT BORDER PER PART */
+  [data-part="1"].film-card { border-left: 3px solid rgba(107,156,195,0.45); }
+  [data-part="2"].film-card { border-left: 3px solid rgba(232,115,74,0.45); }
+  [data-part="3"].film-card { border-left: 3px solid rgba(201,168,76,0.45); }
+  [data-part="4"].film-card { border-left: 3px solid rgba(168,125,184,0.45); }
+  [data-part="5"].film-card { border-left: 3px solid rgba(201,125,143,0.45); }
+  [data-part="6"].film-card { border-left: 3px solid rgba(107,156,195,0.45); }
+  [data-part="7"].film-card { border-left: 3px solid rgba(125,184,122,0.45); }
+
+  /* PHASE ACCENT LINE */
+  .phase-header {
+    position: relative;
+  }
+
+  /* DIVIDER */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 32px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* KEYFRAMES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* DECADE FILTER BUTTONS */
+  .decade-btn.active {
+    border-color: var(--accent-green) !important;
+    color: var(--accent-green) !important;
+    background: rgba(125,184,122,0.1) !important;
+  }
+
+  /* GENRE FILTER BUTTONS */
+  .genre-btn.active {
+    border-color: var(--accent-cool) !important;
+    color: var(--accent-cool) !important;
+    background: rgba(107,156,195,0.1) !important;
+  }
+
+  /* DIRECTOR SELECT */
+  .director-select {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 28px 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%237a7870'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    max-width: 190px;
+  }
+  .director-select:hover,
+  .director-select:focus {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+  .director-select option {
+    background: #1c1c22;
+    color: #e8e6e0;
+  }
+
+  /* CARD GENRE TAGS */
+  .film-genre-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .film-genre-pill {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 40px; }
+    .filter-bar { padding: 8px 0; gap: 4px; }
+    .main { padding: 24px 20px 60px; }
+    .film-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; padding: 16px 24px; }
+    .filter-extras { display: none; }
+    .filter-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 2px 16px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-label { display: none; }
+  }
+
+  /* ── Sorpréndeme ── */
+  .surprise-bar {
+    display: flex; justify-content: center;
+    padding: 10px 24px 4px;
+  }
+  .surprise-btn {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: rgba(201,168,76,0.85);
+    padding: 9px 26px;
+    border-radius: 24px;
+    font-size: 13px; letter-spacing: 0.04em;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .surprise-btn:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.45);
+    color: rgba(201,168,76,1);
+  }
+  .surprise-modal {
+    background: #191919;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 30px 32px;
+    max-width: 460px; width: 100%;
+  }
+  .surprise-esta-noche {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: rgba(201,168,76,0.65); margin-bottom: 10px;
+  }
+  .surprise-num {
+    font-size: 11px; color: rgba(255,255,255,0.22); margin-bottom: 3px;
+  }
+  .surprise-title {
+    font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 3px;
+  }
+  .surprise-meta {
+    font-size: 12px; color: rgba(255,255,255,0.38); margin-bottom: 14px;
+  }
+  .surprise-desc {
+    font-size: 13px; color: rgba(255,255,255,0.58); line-height: 1.6; margin-bottom: 16px;
+  }
+  .surprise-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 24px; }
+  .surprise-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 10px;
+    background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .surprise-actions { display: flex; gap: 10px; }
+  .surprise-reroll {
+    flex: 1; padding: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    border-radius: 8px; cursor: pointer; font-size: 13px; transition: all 0.2s;
+  }
+  .surprise-reroll:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .surprise-go {
+    flex: 2; padding: 10px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(201,168,76,0.9);
+    border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.2s;
+  }
+  .surprise-go:hover { background: rgba(201,168,76,0.2); }
+
+  /* ── Similar button ── */
+  .similar-btn {
+    position: absolute;
+    top: 8px; right: 10px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.3);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s, color 0.2s;
+    z-index: 2;
+    padding: 0; line-height: 1;
+  }
+  .film-card:hover .similar-btn { opacity: 1; }
+  .similar-btn:hover { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+
+  /* ── Similar overlay & modal ── */
+  .similar-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .similar-modal {
+    background: #191919;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 26px 28px;
+    max-width: 540px; width: 100%;
+    max-height: 82vh; overflow-y: auto;
+  }
+  .similar-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .similar-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.35); margin-bottom: 4px;
+  }
+  .similar-source-title {
+    font-size: 19px; font-weight: 700; color: #fff;
+  }
+  .similar-close {
+    background: none; border: none;
+    color: rgba(255,255,255,0.35); font-size: 18px;
+    cursor: pointer; padding: 0; line-height: 1; margin-left: 16px;
+    flex-shrink: 0;
+  }
+  .similar-close:hover { color: #fff; }
+  .similar-rec {
+    display: flex; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .similar-rec:last-child { border-bottom: none; }
+  .similar-rec-num {
+    font-size: 11px; color: rgba(255,255,255,0.25);
+    min-width: 26px; padding-top: 3px; text-align: right;
+  }
+  .similar-rec-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+  .similar-rec-meta { font-size: 12px; color: rgba(255,255,255,0.38); margin-bottom: 6px; }
+  .similar-rec-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.55; }
+  .similar-rec-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .similar-rec-tag {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .similar-rec-tag.match {
+    background: rgba(201,168,76,0.15); color: rgba(201,168,76,0.85);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Colección Personal · 26 Fases</p>
+  <h1 class="hero-title"><em>Roadmap</em><br>de Cine</h1>
+  <p class="hero-sub">De lo accesible a lo exigente. Sin franquicias, sin blockbusters. Solo cine que importa.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">247</span><span class="stat-label">Películas</span></div>
+    <div class="stat"><span class="stat-num">26</span><span class="stat-label">Fases</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Partes</span></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-row">
+    <span class="filter-label">Parte:</span>
+    <button class="filter-btn active" data-filter="all">Todo</button>
+    <button class="filter-btn" data-filter="1">Indie Americano</button>
+    <button class="filter-btn" data-filter="2">Crime & Noir</button>
+    <button class="filter-btn" data-filter="3">Cine Asiático</button>
+    <button class="filter-btn" data-filter="4">Horror</button>
+    <button class="filter-btn" data-filter="5">Surrealismo</button>
+    <button class="filter-btn" data-filter="6">Sci-Fi</button>
+    <button class="filter-btn" data-filter="7">Europa</button>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Género:</span>
+    <button class="filter-btn genre-btn" data-genre="thriller">Thriller</button>
+    <button class="filter-btn genre-btn" data-genre="crime">Crime</button>
+    <button class="filter-btn genre-btn" data-genre="horror">Horror</button>
+    <button class="filter-btn genre-btn" data-genre="sci-fi">Sci-Fi</button>
+    <button class="filter-btn genre-btn" data-genre="romance">Romance</button>
+    <button class="filter-btn genre-btn" data-genre="comedia">Comedia</button>
+    <button class="filter-btn genre-btn" data-genre="western">Western</button>
+    <button class="filter-btn genre-btn" data-genre="anime">Anime</button>
+    <button class="filter-btn genre-btn" data-genre="experimental">Experimental</button>
+    <button class="filter-btn genre-btn" data-genre="road-movie">Road Movie</button>
+    <button class="filter-btn genre-btn" data-genre="historico">Histórico</button>
+    <button class="filter-btn genre-btn" data-genre="b-n">B&N</button>
+    <button class="filter-btn genre-btn" data-genre="drama">Drama</button>
+    <div class="filter-extras">
+      <select class="director-select" id="directorSelect">
+        <option value="">Director: todos</option>
+      </select>
+      <div class="search-wrap">
+        <input class="search-input" type="text" placeholder="Buscar película…" id="searchInput">
+      </div>
+    </div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Década:</span>
+    <button class="filter-btn decade-btn active" data-decade="all">Todas</button>
+    <button class="filter-btn decade-btn" data-decade="1950">50s</button>
+    <button class="filter-btn decade-btn" data-decade="1960">60s</button>
+    <button class="filter-btn decade-btn" data-decade="1970">70s</button>
+    <button class="filter-btn decade-btn" data-decade="1980">80s</button>
+    <button class="filter-btn decade-btn" data-decade="1990">90s</button>
+    <button class="filter-btn decade-btn" data-decade="2000">00s</button>
+    <button class="filter-btn decade-btn" data-decade="2010">10s</button>
+    <button class="filter-btn decade-btn" data-decade="2020">20s</button>
+  </div>
+</div>
+
+<div class="surprise-bar">
+  <button class="surprise-btn" id="surpriseBtn">🎲 Sorpréndeme</button>
+</div>
+
+<div class="progress-section">
+  <span class="progress-label">Vistas</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 247</span>
+</div>
+
+<div class="main" id="mainContent">
+
+  <!-- PARTE I -->
+  <div class="part-header" data-part-section="1">
+    <span class="part-number">Parte I</span>
+    <span class="part-title">El Indie Americano</span>
+  </div>
+
+  <div class="phase" data-part="1">
+    <div class="phase-header">
+      <span class="phase-num">01</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Apertura: indie americana festiva y accesible</h2>
+        <p class="phase-desc">El indie americano cuando todavía creía en sí mismo. Va perdiendo la fiesta conforme avanza.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">1</span><div class="film-body"><div class="film-title">Rushmore</div><div class="film-meta">Wes Anderson · 1998</div><div class="film-desc">La más ligera de todo el roadmap. Excéntrica y encantadora.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">4</span><div class="film-body"><div class="film-title">Juno</div><div class="film-meta">Reitman · 2007</div><div class="film-desc">Diálogos afilados, humor seco y un corazón enorme. El indie que cruzó al mainstream sin perder la voz.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">3</span><div class="film-body"><div class="film-title">Y Tu Mamá También</div><div class="film-meta">Cuarón · 2001</div><div class="film-desc">Road trip vitalista. Energía pura y vida a raudales.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card essential" data-part="1" onclick="toggleWatched(this)"><span class="film-num">6</span><div class="film-body"><div class="film-title">Lost in Translation</div><div class="film-meta">Coppola · 2003</div><div class="film-desc">Dos extraños solos en un hotel de Tokio. Coppola filma el silencio entre dos personas como nadie.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">202</span><div class="film-body"><div class="film-title">Sideways</div><div class="film-meta">Payne · 2004</div><div class="film-desc">Dos amigos en ruta por los viñedos de California. Road movie melancólica sobre el fracaso y la amistad.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">8</span><div class="film-body"><div class="film-title">A Real Pain</div><div class="film-meta">Eisenberg · 2024</div><div class="film-desc">Comedia dolorosa sobre la memoria y cómo cargamos con la historia. Eisenberg en estado de gracia.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">9</span><div class="film-body"><div class="film-title">Tangerine</div><div class="film-meta">Baker · 2015</div><div class="film-desc">Rodada en iPhone. Dos amigas trans en Los Ángeles. Feroz y entrañable.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">10</span><div class="film-body"><div class="film-title">The Florida Project</div><div class="film-meta">Baker · 2017</div><div class="film-desc">Una niña en los moteles a las afueras de Disney World. Luminosa y devastadora.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">11</span><div class="film-body"><div class="film-title">Anora</div><div class="film-meta">Baker · 2024</div><div class="film-desc">El Baker más ambicioso. Cenicienta roída por la realidad.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">5</span><div class="film-body"><div class="film-title">Trust</div><div class="film-meta">Hal Hartley · 1990</div><div class="film-desc">Afecto a la deriva y diálogos congelados. El punto de entrada más accesible al universo Hartley.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">2</span><div class="film-body"><div class="film-title">Slacker</div><div class="film-meta">Linklater · 1991</div><div class="film-desc">El manifiesto fundacional del indie americano. Una cámara sigue a distintas personas por Austin sin argumento.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">7</span><div class="film-body"><div class="film-title">Simple Men</div><div class="film-meta">Hal Hartley · 1992</div><div class="film-desc">Igual de deadpan que Trust pero con más peso y una escena de baile que se queda contigo.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">12</span><div class="film-body"><div class="film-title">Marty Supreme</div><div class="film-meta">Safdie · 2025</div><div class="film-desc">Josh Safdie en solitario. Energía comprimida, presente continuo. El Safdie más contenido y más extraño.</div><span class="film-tag">Indie</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="1">
+    <div class="phase-header">
+      <span class="phase-num">02</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Linklater: el tiempo y el diálogo</h2>
+        <p class="phase-desc">Tres películas que son en realidad una sola. Ver en orden y con tiempo entre ellas.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card essential" data-part="1" onclick="toggleWatched(this)"><span class="film-num">13</span><div class="film-body"><div class="film-title">Before Sunrise</div><div class="film-meta">Linklater · 1995</div><div class="film-desc">Una noche en Viena. El cine de diálogo en estado puro.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">14</span><div class="film-body"><div class="film-title">Before Sunset</div><div class="film-meta">Linklater · 2004</div><div class="film-desc">Nueve años después. Una hora y media en tiempo real en París.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">15</span><div class="film-body"><div class="film-title">Before Midnight</div><div class="film-meta">Linklater · 2013</div><div class="film-desc">La madurez, los conflictos, la realidad del amor largo.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">201</span><div class="film-body"><div class="film-title">Boyhood</div><div class="film-meta">Linklater · 2014</div><div class="film-desc">Rodada a lo largo de 12 años con el mismo actor. El tiempo no se simula, se filma. Linklater en estado puro.</div><span class="film-tag">Indie</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="1">
+    <div class="phase-header">
+      <span class="phase-num">03</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Jarmusch y el cine de los márgenes</h2>
+        <p class="phase-desc">Ritmo pausado, personajes al margen, música esencial.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">218</span><div class="film-body"><div class="film-title">Stranger Than Paradise</div><div class="film-meta">Jarmusch · 1984</div><div class="film-desc">Un neoyorquino, su prima húngara y un amigo sin rumbo. El indie americano antes de que existiera el indie americano.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">219</span><div class="film-body"><div class="film-title">Down by Law</div><div class="film-meta">Jarmusch · 1986</div><div class="film-desc">Tom Waits, John Lurie y Roberto Benigni en Louisiana. Jarmusch filma el tiempo muerto y la amistad imposible. Blanco y negro perfecto.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">16</span><div class="film-body"><div class="film-title">Night on Earth</div><div class="film-meta">Jarmusch · 1991</div><div class="film-desc">Cinco taxis en cinco ciudades el mismo tiempo. Perfecta estructura antológica.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">220</span><div class="film-body"><div class="film-title">Broken Flowers</div><div class="film-meta">Jarmusch · 2005</div><div class="film-desc">Bill Murray en modo elegía. Jarmusch filma el tiempo que pasa y lo que pudimos haber sido. Road movie de la melancolía pura.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">17</span><div class="film-body"><div class="film-title">Ghost Dog</div><div class="film-meta">Jarmusch · 1999</div><div class="film-desc">Asesino a sueldo que vive según el código samurái. Forest Whitaker.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card essential" data-part="1" onclick="toggleWatched(this)"><span class="film-num">18</span><div class="film-body"><div class="film-title">Paterson</div><div class="film-meta">Jarmusch · 2016</div><div class="film-desc">El conductor de autobús poeta. La película más calmada y más perfecta de la colección.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">21</span><div class="film-body"><div class="film-title">Only Lovers Left Alive</div><div class="film-meta">Jarmusch · 2013</div><div class="film-desc">Vampiros intelectuales en Detroit. Atmosférica y bellísima.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">19</span><div class="film-body"><div class="film-title">Dead Man</div><div class="film-meta">Jarmusch · 1995</div><div class="film-desc">Decrépito, poético y lento como un rito funerario. La guitarra de Neil Young como único narrador.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">20</span><div class="film-body"><div class="film-title">Queer</div><div class="film-meta">Guadagnino · 2024</div><div class="film-desc">Daniel Craig en Ciudad de México. Contemplativo y onírico.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">221</span><div class="film-body"><div class="film-title">Inside Llewyn Davis</div><div class="film-meta">Coen · 2013</div><div class="film-desc">Un músico folk que no despega, un gato y el invierno en Greenwich Village. El Coen más callado y más triste.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">22</span><div class="film-body"><div class="film-title">Father Mother Sister Brother</div><div class="film-meta">Jarmusch · 2025</div><div class="film-desc">El último Jarmusch. El tono de siempre, más íntimo y más final.</div><span class="film-tag">Indie</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="1">
+    <div class="phase-header">
+      <span class="phase-num">04</span>
+      <div class="phase-info">
+        <h2 class="phase-title">El indie silencioso</h2>
+        <p class="phase-desc">Kaurismäki, Reichardt, Nichols, Van Sant — Poco diálogo, mucho espacio.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">23</span><div class="film-body"><div class="film-title">The Man Without a Past</div><div class="film-meta">Kaurismäki · 2002</div><div class="film-desc">Hombre sin memoria reconstruye su vida entre marginados. El Kaurismäki más accesible.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">27</span><div class="film-body"><div class="film-title">Fallen Leaves</div><div class="film-meta">Kaurismäki · 2023</div><div class="film-desc">Dos solos en Helsinki. Su película más emotiva y reciente.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">25</span><div class="film-body"><div class="film-title">The Match Factory Girl</div><div class="film-meta">Kaurismäki · 1990</div><div class="film-desc">Sin música, sin compasión, sin escapatoria. El Kaurismäki más desnudo y más implacable.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">29</span><div class="film-body"><div class="film-title">Take Shelter</div><div class="film-meta">Nichols · 2011</div><div class="film-desc">Nichols filma el miedo americano desde dentro. El peso del mundo sobre los hombros de un solo hombre.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">30</span><div class="film-body"><div class="film-title">Midnight Special</div><div class="film-meta">Nichols · 2016</div><div class="film-desc">Road movie con un niño con poderes. Nichols en modo Spielberg de autor.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">229</span><div class="film-body"><div class="film-title">The Mastermind</div><div class="film-meta">Reichardt · 2025</div><div class="film-desc">Un restaurador roba un Vermeer en 1970, durante Vietnam. Reichardt en modo Melville: el crimen como excusa para filmar el silencio americano.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">26</span><div class="film-body"><div class="film-title">First Cow</div><div class="film-meta">Reichardt · 2019</div><div class="film-desc">Oeste americano, amistad y economía. Lenta y hermosa.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">28</span><div class="film-body"><div class="film-title">Train Dreams</div><div class="film-meta">Bentley · 2025</div><div class="film-desc">Un hombre, el ferrocarril y la naturaleza americana. Una vida entera contada en susurros.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">222</span><div class="film-body"><div class="film-title">A Ghost Story</div><div class="film-meta">Lowery · 2017</div><div class="film-desc">Un fantasma bajo una sábana observa cómo el tiempo destruye todo lo que amó. El silencio como forma cinematográfica.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">24</span><div class="film-body"><div class="film-title">Wendy and Lucy</div><div class="film-meta">Reichardt · 2008</div><div class="film-desc">80 minutos. Una mujer y su perro intentan llegar a Alaska.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">31</span><div class="film-body"><div class="film-title">Gerry</div><div class="film-meta">Van Sant · 2002</div><div class="film-desc">Dos amigos perdidos en el desierto. Casi sin diálogo.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">32</span><div class="film-body"><div class="film-title">Elephant</div><div class="film-meta">Van Sant · 2003</div><div class="film-desc">Largos planos siguiendo adolescentes por los pasillos de un instituto un día cualquiera. Van Sant filma la normalidad hasta que ya no lo es. Imposible de olvidar.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">233</span><div class="film-body"><div class="film-title">Sirat</div><div class="film-meta">Laxe · 2025</div><div class="film-desc">Un grupo de peregrinos atraviesa el desierto hacia La Meca. Laxe filma el calor, el polvo y la fe con la misma paciencia con que el desierto devora todo lo demás.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card essential" data-part="1" onclick="toggleWatched(this)"><span class="film-num">169</span><div class="film-body"><div class="film-title">The Tree of Life</div><div class="film-meta">Malick · 2011</div><div class="film-desc">El origen del universo y una familia americana de los 50. Pocos la olvidan y nadie la explica del todo. El Malick más ambicioso.</div><span class="film-tag">Indie</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="1">
+    <div class="phase-header">
+      <span class="phase-num">05</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Las raíces: Schlesinger, Malick, Altman, Cassavetes, Van Sant</h2>
+        <p class="phase-desc">El indie americano áspero y en bruto. La tradición que hace posible todo lo anterior.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">37</span><div class="film-body"><div class="film-title">Midnight Cowboy</div><div class="film-meta">Schlesinger · 1969</div><div class="film-desc">Nueva York, 1969. Dos perdedores intentan sobrevivir. Dura y hermosa.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">170</span><div class="film-body"><div class="film-title">Badlands</div><div class="film-meta">Malick · 1973</div><div class="film-desc">Una pareja joven huye por el Midwest dejando cadáveres atrás. Fría, hermosa y ominosa. El origen de todo el cine de Malick.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card essential" data-part="1" onclick="toggleWatched(this)"><span class="film-num">33</span><div class="film-body"><div class="film-title">Nashville</div><div class="film-meta">Altman · 1975</div><div class="film-desc">24 personajes, 3 horas, Tennessee como retrato de América entera.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">35</span><div class="film-body"><div class="film-title">Short Cuts</div><div class="film-meta">Altman · 1993</div><div class="film-desc">Nueve historias entrelazadas en Los Ángeles. La conexión directa con Magnolia y PTA.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">34</span><div class="film-body"><div class="film-title">A Woman Under the Influence</div><div class="film-meta">Cassavetes · 1974</div><div class="film-desc">Gena Rowlands. El cine más en bruto que existe. Desgarrador e imparable.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">36</span><div class="film-body"><div class="film-title">The Killing of a Chinese Bookie</div><div class="film-meta">Cassavetes · 1976</div><div class="film-desc">El propietario de un club nocturno que debe un favor a la mafia.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">223</span><div class="film-body"><div class="film-title">Two-Lane Blacktop</div><div class="film-meta">Hellman · 1971</div><div class="film-desc">Dos mecánicos cruzan América sin destino. El silencio del asfalto antes de que nadie le pusiera nombre.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">38</span><div class="film-body"><div class="film-title">My Own Private Idaho</div><div class="film-meta">Van Sant · 1991</div><div class="film-desc">Narcoléptico y hustler recorren América. Shakespeare y la calle. La más lírica de Van Sant.</div><span class="film-tag">Indie</span></div></div>
+      <div class="film-card" data-part="1" onclick="toggleWatched(this)"><span class="film-num">245</span><div class="film-body"><div class="film-title">First Reformed</div><div class="film-meta">Schrader · 2017</div><div class="film-desc">Schrader invoca a Bresson y a Bergman en América contemporánea. Fe, culpa y un mundo que se acaba. Ethan Hawke. Una de las más necesarias de la última década.</div><span class="film-tag">Indie</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE II -->
+  <div class="part-header" data-part-section="2">
+    <span class="part-number">Parte II</span>
+    <span class="part-title">Crime, Thriller y Neo-Noir</span>
+  </div>
+
+  <div class="phase" data-part="2">
+    <div class="phase-header">
+      <span class="phase-num">06</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Crime americano y neo-noir</h2>
+        <p class="phase-desc">Sube la energía. Thriller de autor, del más accesible al más oscuro.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">39</span><div class="film-body"><div class="film-title">Reservoir Dogs</div><div class="film-meta">Tarantino · 1992</div><div class="film-desc">Después de la calma de Van Sant, el golpe perfecto. Energía pura.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">40</span><div class="film-body"><div class="film-title">Pulp Fiction</div><div class="film-meta">Tarantino · 1994</div><div class="film-desc">El universo Tarantino en su momento más expansivo.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">203</span><div class="film-body"><div class="film-title">The Big Lebowski</div><div class="film-meta">Coen · 1998</div><div class="film-desc">El Nota y su alfombra. Neo-noir absurdo, la película más divertida de los Coen y una de las más adoradas.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">43</span><div class="film-body"><div class="film-title">Se7en</div><div class="film-meta">Fincher · 1995</div><div class="film-desc">El thriller moderno más influyente. Oscuro, preciso, imparable.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">44</span><div class="film-body"><div class="film-title">Cape Fear</div><div class="film-meta">Scorsese · 1991</div><div class="film-desc">De Niro aterrador, Herrmann en la banda sonora. Scorsese en modo género puro y sin frenos.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">45</span><div class="film-body"><div class="film-title">Fight Club</div><div class="film-meta">Fincher · 1999</div><div class="film-desc">Más oscuro y nihilista. El contrapunto americano a toda la fase.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">46</span><div class="film-body"><div class="film-title">Drive</div><div class="film-meta">Refn · 2011</div><div class="film-desc">Neo-noir de culto. Violencia estilizada, silencio, neon. Ryan Gosling sin nombre.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">41</span><div class="film-body"><div class="film-title">Chinatown</div><div class="film-meta">Polanski · 1974</div><div class="film-desc">El neo-noir clásico. Elegante y perturbador. Jack Nicholson en estado de gracia.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card essential" data-part="2" onclick="toggleWatched(this)"><span class="film-num">42</span><div class="film-body"><div class="film-title">Taxi Driver</div><div class="film-meta">Scorsese · 1976</div><div class="film-desc">Nueva York como infierno. Travis Bickle. La ira americana.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">47</span><div class="film-body"><div class="film-title">No Country for Old Men</div><div class="film-meta">Coen · 2007</div><div class="film-desc">Anton Chigurh. El mal sin motivo. El mejor western oscuro contemporáneo.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">196</span><div class="film-body"><div class="film-title">Le Samouraï</div><div class="film-meta">Melville · 1967</div><div class="film-desc">Un asesino a sueldo en París, solo y metódico. El origen del crime de autor que vendría después.</div><span class="film-tag">Noir</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="2">
+    <div class="phase-header">
+      <span class="phase-num">07</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Paul Thomas Anderson</h2>
+        <p class="phase-desc">Altman y Scorsese digeridos y superados. El director que convirtió el cine americano en algo más grande que sí mismo.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">48</span><div class="film-body"><div class="film-title">Hard Eight</div><div class="film-meta">P.T. Anderson · 1996</div><div class="film-desc">El PTA más pequeño y más puro. Un anciano misterioso acoge a un joven perdedor.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">51</span><div class="film-body"><div class="film-title">Punch-Drunk Love</div><div class="film-meta">P.T. Anderson · 2002</div><div class="film-desc">Adam Sandler como antihéroe romántico. El PTA más extraño e íntimo.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">49</span><div class="film-body"><div class="film-title">Boogie Nights</div><div class="film-meta">P.T. Anderson · 1997</div><div class="film-desc">La industria del porno en los 70s como metáfora de América. Altman meets Scorsese.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">50</span><div class="film-body"><div class="film-title">Magnolia</div><div class="film-meta">P.T. Anderson · 1999</div><div class="film-desc">Nueve historias en el Valle de San Fernando. Ranas del cielo. Su obra más ambiciosa.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card essential" data-part="2" onclick="toggleWatched(this)"><span class="film-num">52</span><div class="film-body"><div class="film-title">There Will Be Blood</div><div class="film-meta">P.T. Anderson · 2007</div><div class="film-desc">Daniel Plainview. El capitalismo americano en su nacimiento. Épica y aterradora.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">55</span><div class="film-body"><div class="film-title">Phantom Thread</div><div class="film-meta">P.T. Anderson · 2017</div><div class="film-desc">Modista obsesivo y la mujer que lo desafía. El PTA más europeo y más frío.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">53</span><div class="film-body"><div class="film-title">The Master</div><div class="film-meta">P.T. Anderson · 2012</div><div class="film-desc">Un marinero errante y un líder de secta. La más difícil y más fascinante de PTA.</div><span class="film-tag">Noir</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">54</span><div class="film-body"><div class="film-title">Inherent Vice</div><div class="film-meta">P.T. Anderson · 2014</div><div class="film-desc">El PTA más lúdico. Doc Sportello en el Los Ángeles de los 70s.</div><span class="film-tag">Noir</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="2">
+    <div class="phase-header">
+      <span class="phase-num">08</span>
+      <div class="phase-info">
+        <h2 class="phase-title">La épica de autor</h2>
+        <p class="phase-desc">Películas grandes, largas y ambiciosas. Coppola, Herzog, Scorsese, Campion: la desmesura al servicio de la visión.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card essential" data-part="2" onclick="toggleWatched(this)"><span class="film-num">56</span><div class="film-body"><div class="film-title">Apocalypse Now</div><div class="film-meta">Coppola · 1979</div><div class="film-desc">Vietnam como el corazón de las tinieblas. La guerra americana como viaje al fin de la razón.</div><span class="film-tag">Épico</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">57</span><div class="film-body"><div class="film-title">Aguirre, la cólera de Dios</div><div class="film-meta">Herzog · 1972</div><div class="film-desc">Un conquistador enloquecido busca El Dorado por la selva amazónica. Klaus Kinski. La ambición humana como abismo.</div><span class="film-tag">Épico</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">59</span><div class="film-body"><div class="film-title">The Power of the Dog</div><div class="film-meta">Campion · 2021</div><div class="film-desc">Montana, 1925. Masculinidad tóxica y represión. Benedict Cumberbatch.</div><span class="film-tag">Épico</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">58</span><div class="film-body"><div class="film-title">The Assassination of Jesse James</div><div class="film-meta">Dominik · 2007</div><div class="film-desc">El western contemplativo más bello del siglo XXI. 160 minutos de atmósfera.</div><span class="film-tag">Épico</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">60</span><div class="film-body"><div class="film-title">Killers of the Flower Moon</div><div class="film-meta">Scorsese · 2023</div><div class="film-desc">Los Osage, el petróleo y el exterminio silencioso. El Scorsese más grave.</div><span class="film-tag">Épico</span></div></div>
+      <div class="film-card" data-part="2" onclick="toggleWatched(this)"><span class="film-num">61</span><div class="film-body"><div class="film-title">The Brutalist</div><div class="film-meta">Corbet · 2024</div><div class="film-desc">Un arquitecto judío refugiado en América de postguerra. 215 minutos.</div><span class="film-tag">Épico</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE III -->
+  <div class="part-header" data-part-section="3">
+    <span class="part-number">Parte III</span>
+    <span class="part-title">El Cine Asiático</span>
+  </div>
+
+  <div class="phase" data-part="3">
+    <div class="phase-header">
+      <span class="phase-num">09</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Wong Kar-wai</h2>
+        <p class="phase-desc">El tiempo, el deseo y la memoria en bucle. Cada película responde a la anterior sin resolverla nunca.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">63</span><div class="film-body"><div class="film-title">Chungking Express</div><div class="film-meta">Wong Kar-wai · 1994</div><div class="film-desc">Hong Kong como estado de ánimo. WKW filma la soledad y el deseo con el ritmo de la ciudad que no para. La más festiva de sus obras.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">64</span><div class="film-body"><div class="film-title">Fallen Angels</div><div class="film-meta">Wong Kar-wai · 1995</div><div class="film-desc">El lado oscuro de Chungking. Sicarios y nocturnidad.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">65</span><div class="film-body"><div class="film-title">Happy Together</div><div class="film-meta">Wong Kar-wai · 1997</div><div class="film-desc">Una pareja gay argentina en Buenos Aires. El WKW más doloroso y más íntimo.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">62</span><div class="film-body"><div class="film-title">Days of Being Wild</div><div class="film-meta">Wong Kar-wai · 1990</div><div class="film-desc">El WKW más áspero. La soledad y el deseo en el Hong Kong de los 60s.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card essential" data-part="3" onclick="toggleWatched(this)"><span class="film-num">66</span><div class="film-body"><div class="film-title">In the Mood for Love</div><div class="film-meta">Wong Kar-wai · 2000</div><div class="film-desc">Dos vecinos que descubren que sus parejas les engañan. La película más bella de la colección.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">67</span><div class="film-body"><div class="film-title">2046</div><div class="film-meta">Wong Kar-wai · 2004</div><div class="film-desc">La secuela espiritual de In the Mood for Love. El tiempo y la memoria.</div><span class="film-tag">Asia</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="3">
+    <div class="phase-header">
+      <span class="phase-num">10</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Park Chan-wook</h2>
+        <p class="phase-desc">La trilogía de la venganza más sus obras posteriores. El cine coreano más estilizado.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">68</span><div class="film-body"><div class="film-title">Joint Security Area</div><div class="film-meta">Park Chan-wook · 2000</div><div class="film-desc">El Park más accesible. Soldados de los dos lados de la frontera que se hacen amigos.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">69</span><div class="film-body"><div class="film-title">Sympathy for Mr. Vengeance</div><div class="film-meta">Park Chan-wook · 2002</div><div class="film-desc">Primer panel de la trilogía. Más lento y más frío que Oldboy.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card essential" data-part="3" onclick="toggleWatched(this)"><span class="film-num">70</span><div class="film-body"><div class="film-title">Oldboy</div><div class="film-meta">Park Chan-wook · 2003</div><div class="film-desc">Park Chan-wook sin filtros. Violencia, deseo y un misterio que golpea sin aviso. Impacto total.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">71</span><div class="film-body"><div class="film-title">Sympathy for Lady Vengeance</div><div class="film-meta">Park Chan-wook · 2005</div><div class="film-desc">El cierre más melancólico de la trilogía. La venganza como vacío.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">73</span><div class="film-body"><div class="film-title">Thirst</div><div class="film-meta">Park Chan-wook · 2009</div><div class="film-desc">Un sacerdote que se convierte en vampiro. Horror y erotismo. Su película más libre.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">74</span><div class="film-body"><div class="film-title">Stoker</div><div class="film-meta">Park Chan-wook · 2013</div><div class="film-desc">Su única película americana. Una adolescente y su inquietante tío.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">75</span><div class="film-body"><div class="film-title">The Handmaiden</div><div class="film-meta">Park Chan-wook · 2016</div><div class="film-desc">Corea bajo ocupación japonesa. Thriller erótico en capas como una cebolla.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">76</span><div class="film-body"><div class="film-title">Decision to Leave</div><div class="film-meta">Park Chan-wook · 2022</div><div class="film-desc">Un detective obsesionado con la viuda de un hombre muerto. El WKW coreano.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">232</span><div class="film-body"><div class="film-title">No Other Choice</div><div class="film-meta">Park Chan-wook · 2025</div><div class="film-desc">Un hombre desesperado planea asesinar a su jefe. Park en modo comedia negra sobre la desesperación de clase. Venice 2025.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">72</span><div class="film-body"><div class="film-title">I'm A Cyborg But That's OK</div><div class="film-meta">Park Chan-wook · 2006</div><div class="film-desc">El Park más extraño y tierno. Amor en un psiquiátrico.</div><span class="film-tag">Korea</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="3">
+    <div class="phase-header">
+      <span class="phase-num">11</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Bong Joon-ho</h2>
+        <p class="phase-desc">El género como caballo de Troya. Bong usa el thriller y el melodrama para hablar siempre de la misma grieta social.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card essential" data-part="3" onclick="toggleWatched(this)"><span class="film-num">77</span><div class="film-body"><div class="film-title">Memories of Murder</div><div class="film-meta">Bong Joon-ho · 2003</div><div class="film-desc">El primer asesino en serie en la historia de Corea. Para muchos, su mejor película.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">230</span><div class="film-body"><div class="film-title">Mickey 17</div><div class="film-meta">Bong Joon-ho · 2025</div><div class="film-desc">Un empleado prescindible es clonado para misiones suicidas en un planeta helado. Bong lleva su obsesión de clase al espacio.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">79</span><div class="film-body"><div class="film-title">Parasite</div><div class="film-meta">Bong Joon-ho · 2019</div><div class="film-desc">La obra más accesible y más reconocida de Bong. Género, comedia y tragedia en perfecta tensión.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">78</span><div class="film-body"><div class="film-title">Mother</div><div class="film-meta">Bong Joon-ho · 2009</div><div class="film-desc">Una madre que lo da todo para proteger a su hijo discapacitado. Impecable y perturbadora.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">207</span><div class="film-body"><div class="film-title">Burning</div><div class="film-meta">Lee Chang-dong · 2018</div><div class="film-desc">Lee Chang-dong filma lo que no se ve y lo que no se puede nombrar. Misterio sin resolución, tensión sin fin.</div><span class="film-tag">Korea</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">189</span><div class="film-body"><div class="film-title">Poetry</div><div class="film-meta">Lee Chang-dong · 2010</div><div class="film-desc">Una anciana empieza un curso de poesía mientras cuida a su nieto. La culpa y la belleza en tensión constante.</div><span class="film-tag">Korea</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="3">
+    <div class="phase-header">
+      <span class="phase-num">12</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Cine japonés</h2>
+        <p class="phase-desc">Kon y Otomo antes que Ozu y Mizoguchi. La misma obsesión por la identidad y la pérdida en formatos completamente distintos.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">85</span><div class="film-body"><div class="film-title">Akira</div><div class="film-meta">Otomo · 1988</div><div class="film-desc">Tokio post-apocalíptico. El anime que cambió el anime. Épico e inagotable.</div><span class="film-tag">Anime</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">84</span><div class="film-body"><div class="film-title">Ghost in the Shell</div><div class="film-meta">Oshii · 1995</div><div class="film-desc">Policía cyborg busca al Fantasma en la Máquina. El anime filosófico por excelencia.</div><span class="film-tag">Anime</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">86</span><div class="film-body"><div class="film-title">Perfect Blue</div><div class="film-meta">Satoshi Kon · 1997</div><div class="film-desc">Una idol que pierde su identidad. Nolan y Aronofsky la copiaron. Imprescindible.</div><span class="film-tag">Anime</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">87</span><div class="film-body"><div class="film-title">Paprika</div><div class="film-meta">Satoshi Kon · 2006</div><div class="film-desc">Sueños dentro de sueños. La que inspiró Inception.</div><span class="film-tag">Anime</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">80</span><div class="film-body"><div class="film-title">Supermarket Woman</div><div class="film-meta">Itami · 1996</div><div class="film-desc">La comedia japonesa más inesperada. Un rayo de luz antes de aguas más profundas.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">81</span><div class="film-body"><div class="film-title">Linda Linda Linda</div><div class="film-meta">Yamashita · 2005</div><div class="film-desc">Chicas de instituto aprenden canciones de punk japonés. Simple y preciosa.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">83</span><div class="film-body"><div class="film-title">Shoplifters</div><div class="film-meta">Kore-eda · 2018</div><div class="film-desc">Una familia de ladrones en Tokio. El Kore-eda más completo y más emotivo.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">210</span><div class="film-body"><div class="film-title">Rashomon</div><div class="film-meta">Kurosawa · 1950</div><div class="film-desc">Cuatro versiones de un mismo crimen en el Japón medieval. La verdad como construcción subjetiva. El film que puso el cine japonés en el mapa.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card essential" data-part="3" onclick="toggleWatched(this)"><span class="film-num">82</span><div class="film-body"><div class="film-title">All About Lily Chou-Chou</div><div class="film-meta">Iwai · 2001</div><div class="film-desc">Adolescentes japoneses, bullying y una cantante como refugio. Intensa e hipnótica.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card opcional" data-part="3" onclick="toggleWatched(this)"><span class="film-num">191</span><div class="film-body"><div class="film-title">Ugetsu</div><div class="film-meta">Mizoguchi · 1953</div><div class="film-desc">Dos aldeanos japoneses huyen de la guerra y caen bajo un sortilegio. Lo sobrenatural como extensión de la tragedia.</div><span class="film-tag">Japón</span></div></div>
+      <div class="film-card opcional" data-part="3" onclick="toggleWatched(this)"><span class="film-num">173</span><div class="film-body"><div class="film-title">Tokyo Story</div><div class="film-meta">Ozu · 1953</div><div class="film-desc">Unos padres visitan a sus hijos adultos en Tokio. La película más serena y devastadora del siglo XX.</div><span class="film-tag">Japón</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="3">
+    <div class="phase-header">
+      <span class="phase-num">13</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Kiarostami, Hamaguchi, Yang, Jia</h2>
+        <p class="phase-desc">El cine de autor asiático más contemplativo. Cámara, tiempo y realidad.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">227</span><div class="film-body"><div class="film-title">All We Imagine as Light</div><div class="film-meta">Kapadia · 2024</div><div class="film-desc">Dos enfermeras en Mumbai comparten piso y se desconocen. Kapadia filma la soledad de la ciudad con una gracia imposible. Grand Prix Cannes.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card essential" data-part="3" onclick="toggleWatched(this)"><span class="film-num">91</span><div class="film-body"><div class="film-title">Drive My Car</div><div class="film-meta">Hamaguchi · 2021</div><div class="film-desc">Viudo, chófer, Chejov, luto y verdad en largos trayectos en coche.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">199</span><div class="film-body"><div class="film-title">A Separation</div><div class="film-meta">Farhadi · 2011</div><div class="film-desc">Farhadi construye una trampa moral de la que nadie sale limpio. Irán, familia y la verdad que cada uno cuenta. Tensión sin efectos.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">90</span><div class="film-body"><div class="film-title">Yi Yi</div><div class="film-meta">Edward Yang · 2000</div><div class="film-desc">Tres horas, una familia de Taipei, todas las edades de la vida. Una de las mejores del siglo.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card opcional" data-part="3" onclick="toggleWatched(this)"><span class="film-num">186</span><div class="film-body"><div class="film-title">Pather Panchali</div><div class="film-meta">Satyajit Ray · 1955</div><div class="film-desc">La infancia en una aldea bengalí. El cine que puso la India en el mapa mundial.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">193</span><div class="film-body"><div class="film-title">A City of Sadness</div><div class="film-meta">Hou Hsiao-hsien · 1989</div><div class="film-desc">Una familia taiwanesa tras la Segunda Guerra Mundial. Historia y silencio: el León de Oro más contenido.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">92</span><div class="film-body"><div class="film-title">Caught by the Tides</div><div class="film-meta">Jia Zhangke · 2024</div><div class="film-desc">China durante 20 años a través de imágenes de archivo y ficción entrelazadas.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">88</span><div class="film-body"><div class="film-title">Close-Up</div><div class="film-meta">Kiarostami · 1990</div><div class="film-desc">Kiarostami mezcla documental y ficción hasta que la línea desaparece. Sobre el arte, la identidad y la obsesión. Docuficción sin igual.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">89</span><div class="film-body"><div class="film-title">Taste of Cherry</div><div class="film-meta">Kiarostami · 1997</div><div class="film-desc">Un hombre conduce por las afueras de Teherán. Kiarostami filma una conversación que lo contiene todo. Más simple imposible, más profundo imposible.</div><span class="film-tag">Asia</span></div></div>
+      <div class="film-card" data-part="3" onclick="toggleWatched(this)"><span class="film-num">182</span><div class="film-body"><div class="film-title">Uncle Boonmee Who Can Recall His Past Lives</div><div class="film-meta">Weerasethakul · 2010</div><div class="film-desc">Weerasethakul filma el tiempo, la naturaleza y los espíritus con la misma calma. La jungla tailandesa como portal. Palma de Oro.</div><span class="film-tag">Asia</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE IV -->
+  <div class="part-header" data-part-section="4">
+    <span class="part-number">Parte IV</span>
+    <span class="part-title">Horror</span>
+  </div>
+
+  <div class="phase" data-part="4">
+    <div class="phase-header">
+      <span class="phase-num">14</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Horror atmosférico y de género</h2>
+        <p class="phase-desc">El horror como termómetro de cada época. Carpenter y Raimi construyeron las reglas que todos los demás rompen.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">96</span><div class="film-body"><div class="film-title">Evil Dead</div><div class="film-meta">Raimi · 1981</div><div class="film-desc">Horror de género puro. Lo mejor del terror de bajo presupuesto.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">97</span><div class="film-body"><div class="film-title">Evil Dead II</div><div class="film-meta">Raimi · 1987</div><div class="film-desc">Más absurdo, más loco, más libre. El horror como comedia negra.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">98</span><div class="film-body"><div class="film-title">28 Days Later</div><div class="film-meta">Boyle · 2002</div><div class="film-desc">La epidemia como colapso civilizatorio. El horror social elevado.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">94</span><div class="film-body"><div class="film-title">The Thing</div><div class="film-meta">Carpenter · 1982</div><div class="film-desc">La Antártida. Paranoia y criatura. El Carpenter más perfecto.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card essential" data-part="4" onclick="toggleWatched(this)"><span class="film-num">95</span><div class="film-body"><div class="film-title">The Shining</div><div class="film-meta">Kubrick · 1980</div><div class="film-desc">El hotel Overlook. El horror como control total de la puesta en escena.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">99</span><div class="film-body"><div class="film-title">28 Years Later</div><div class="film-meta">2025</div><div class="film-desc">Boyle regresa. Casi tres décadas después del colapso, las reglas han cambiado. La continuación más esperada del terror reciente.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">100</span><div class="film-body"><div class="film-title">Nosferatu</div><div class="film-meta">Eggers · 2024</div><div class="film-desc">El Eggers más accesible. El horror gótico como pintura en movimiento.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">101</span><div class="film-body"><div class="film-title">Jennifer's Body</div><div class="film-meta">Kusama · 2009</div><div class="film-desc">Horror feminista. Incomprendida en 2009, reivindicada hoy.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">102</span><div class="film-body"><div class="film-title">Longlegs</div><div class="film-meta">Perkins · 2024</div><div class="film-desc">FBI y un asesino satánico. El horror contemporáneo más inquietante.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">103</span><div class="film-body"><div class="film-title">The Monkey</div><div class="film-meta">Perkins · 2025</div><div class="film-desc">Horror de género con mucho humor negro. El segundo Perkins, más extremo.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">104</span><div class="film-body"><div class="film-title">Red Rooms</div><div class="film-meta">Plante · 2023</div><div class="film-desc">Una mujer obsesionada con un caso de asesinato en la dark web. Fría y perturbadora.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">105</span><div class="film-body"><div class="film-title">Presence</div><div class="film-meta">Soderbergh · 2024</div><div class="film-desc">Una casa, una familia y algo que la observa. Horror intimista y formal.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">106</span><div class="film-body"><div class="film-title">The Girl with the Needle</div><div class="film-meta">von Horn · 2024</div><div class="film-desc">Copenhague de postguerra. Horror histórico. La más oscura y más bella de la fase.</div><span class="film-tag">Horror</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">93</span><div class="film-body"><div class="film-title">Don't Look Now</div><div class="film-meta">Roeg · 1973</div><div class="film-desc">Venecia, duelo y premonición. El horror atmosférico en su forma más pura.</div><span class="film-tag">Horror</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="4">
+    <div class="phase-header">
+      <span class="phase-num">15</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Horror psicológico</h2>
+        <p class="phase-desc">No cambies el orden. La intensidad sube film a film.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">109</span><div class="film-body"><div class="film-title">The Witch</div><div class="film-meta">Eggers · 2015</div><div class="film-desc">Nueva Inglaterra, 1630. Horror lento, ritualístico e histórico.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card essential" data-part="4" onclick="toggleWatched(this)"><span class="film-num">110</span><div class="film-body"><div class="film-title">Hereditary</div><div class="film-meta">Aster · 2018</div><div class="film-desc">El horror familiar más perturbador de los últimos 20 años. Ver de noche.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">112</span><div class="film-body"><div class="film-title">Midsommar</div><div class="film-meta">Aster · 2019</div><div class="film-desc">Luz eterna, flores blancas y terror. El Aster más expansivo y más raro.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">113</span><div class="film-body"><div class="film-title">The Substance</div><div class="film-meta">Fargeat · 2024</div><div class="film-desc">Body horror feminista. Demi Moore. El Cronenberg del siglo XXI.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">111</span><div class="film-body"><div class="film-title">The Lighthouse</div><div class="film-meta">Eggers · 2019</div><div class="film-desc">Dos fareros en un islote. Blanco y negro, locura, mitología.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">114</span><div class="film-body"><div class="film-title">Die My Love</div><div class="film-meta">Ramsay · 2025</div><div class="film-desc">Lynne Ramsay. Aislamiento rural y psique que se deshace. La más reciente.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">107</span><div class="film-body"><div class="film-title">Funny Games</div><div class="film-meta">Haneke · 1997</div><div class="film-desc">Dos jóvenes que torturan a una familia. Meta-horror. Haneke como provocador.</div><span class="film-tag">Psico</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">108</span><div class="film-body"><div class="film-title">Videodrome</div><div class="film-meta">Cronenberg · 1983</div><div class="film-desc">Televisión y cuerpo que se fusionan. El horror de la media como extensión del organismo.</div><span class="film-tag">Psico</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="4">
+    <div class="phase-header">
+      <span class="phase-num">16</span>
+      <div class="phase-info">
+        <h2 class="phase-title">El extremo</h2>
+        <p class="phase-desc">Las dos películas más duras de la colección. No ver seguidas. Tomarse tiempo.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card essential" data-part="4" onclick="toggleWatched(this)"><span class="film-num">115</span><div class="film-body"><div class="film-title">Requiem for a Dream</div><div class="film-meta">Aronofsky · 2000</div><div class="film-desc">Horror de la adicción. No es gore pero es la más difícil de aguantar.</div><span class="film-tag">Extremo</span></div></div>
+      <div class="film-card" data-part="4" onclick="toggleWatched(this)"><span class="film-num">116</span><div class="film-body"><div class="film-title">Irréversible</div><div class="film-meta">Noé · 2002</div><div class="film-desc">El fondo del abismo. Tiempo invertido, violencia brutal. Ver cuando estés preparado.</div><span class="film-tag">Extremo</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE V -->
+  <div class="part-header" data-part-section="5">
+    <span class="part-number">Parte V</span>
+    <span class="part-title">Surrealismo, Distopía y Experimental</span>
+  </div>
+
+  <div class="phase" data-part="5">
+    <div class="phase-header">
+      <span class="phase-num">17</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Surrealismo y dark cinema</h2>
+        <p class="phase-desc">El antídoto tras el extremo. Cine que se aleja de la realidad.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">118</span><div class="film-body"><div class="film-title">Memoir of a Snail</div><div class="film-meta">Elliot · 2024</div><div class="film-desc">Stop-motion australiano. Vida de una coleccionista de caracoles. Emotivo y peculiar.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">204</span><div class="film-body"><div class="film-title">Being John Malkovich</div><div class="film-meta">Jonze · 1999</div><div class="film-desc">Un portal dentro de la mente de John Malkovich. Kaufman y Jonze inventan un subgénero en solitario.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card essential" data-part="5" onclick="toggleWatched(this)"><span class="film-num">119</span><div class="film-body"><div class="film-title">Brazil</div><div class="film-meta">Gilliam · 1985</div><div class="film-desc">Distopía burocrática. El Orwell más absurdo y más vívido.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">205</span><div class="film-body"><div class="film-title">Enemy</div><div class="film-meta">Villeneuve · 2013</div><div class="film-desc">Kafka hecho imagen. El Villeneuve más denso, más oscuro y más difícil de sacudir.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">206</span><div class="film-body"><div class="film-title">Barton Fink</div><div class="film-meta">Coen · 1991</div><div class="film-desc">Un dramaturgo neoyorquino se bloquea en un hotel siniestro de Los Ángeles. El horror de la página en blanco.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">117</span><div class="film-body"><div class="film-title">El discreto encanto de la burguesía</div><div class="film-meta">Buñuel · 1972</div><div class="film-desc">Seis burgueses que intentan cenar juntos y nunca pueden. El surrealismo como radiografía de la hipocresía social.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">121</span><div class="film-body"><div class="film-title">Happiness</div><div class="film-meta">Solondz · 1998</div><div class="film-desc">Comedia negra sobre la infelicidad suburbana americana. Incómoda y brillante.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">125</span><div class="film-body"><div class="film-title">Pi</div><div class="film-meta">Aronofsky · 1998</div><div class="film-desc">Matemático obsesionado con encontrar el patrón en todo. Blanco y negro, ansiedad, paranoia.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">225</span><div class="film-body"><div class="film-title">Synecdoche, New York</div><div class="film-meta">Kaufman · 2008</div><div class="film-desc">Kaufman solo en la dirección. Un artista, el tiempo y la imposibilidad de acabar algo. La vida como ensayo sin estreno.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">124</span><div class="film-body"><div class="film-title">I'm Thinking of Ending Things</div><div class="film-meta">Kaufman · 2020</div><div class="film-desc">Una pareja en un viaje de carretera que se desintegra en la mente. El Kaufman más difícil.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">197</span><div class="film-body"><div class="film-title">Holy Motors</div><div class="film-meta">Carax · 2012</div><div class="film-desc">Un hombre recorre París interpretando vidas ajenas. Entre Godard y Lynch, sin parecerse a nada.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">120</span><div class="film-body"><div class="film-title">The Holy Mountain</div><div class="film-meta">Jodorowsky · 1973</div><div class="film-desc">Iconografía religiosa, alquimia y provocación pura. La más experimental de la colección.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">195</span><div class="film-body"><div class="film-title">Sans Soleil</div><div class="film-meta">Marker · 1983</div><div class="film-desc">Un cineasta viaja entre Japón, Guinea-Bissau e Islandia. El ensayo cinematográfico llevado a su máxima expresión.</div><span class="film-tag">Surreal</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="5">
+    <div class="phase-header">
+      <span class="phase-num">18</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Lanthimos</h2>
+        <p class="phase-desc">Un bloque compacto. El surrealismo europeo contemporáneo.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">127</span><div class="film-body"><div class="film-title">Poor Things</div><div class="film-meta">Lanthimos · 2023</div><div class="film-desc">Frankenstein feminista victoriano. El Lanthimos más visual y más abierto.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">208</span><div class="film-body"><div class="film-title">The Lobster</div><div class="film-meta">Lanthimos · 2015</div><div class="film-desc">Si no encuentras pareja en 45 días te convierten en un animal. El Lanthimos más narrativo y más cruel.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card essential" data-part="5" onclick="toggleWatched(this)"><span class="film-num">126</span><div class="film-body"><div class="film-title">Dogtooth</div><div class="film-meta">Lanthimos · 2009</div><div class="film-desc">Lanthimos filma el control, el lenguaje y la realidad con una frialdad que da vértigo. La más radical.</div><span class="film-tag">Surreal</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">128</span><div class="film-body"><div class="film-title">Kinds of Kindness</div><div class="film-meta">Lanthimos · 2024</div><div class="film-desc">Tres historias desconectadas sobre el control y la obediencia. El más desconcertante.</div><span class="film-tag">Surreal</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="5">
+    <div class="phase-header">
+      <span class="phase-num">19</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Lynch Universe</h2>
+        <p class="phase-desc">Dejarse llevar es la única instrucción. Intentar entender a Lynch racionalmente es el camino equivocado.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">130</span><div class="film-body"><div class="film-title">The Elephant Man</div><div class="film-meta">Lynch · 1980</div><div class="film-desc">El Lynch más accesible y más humano. Basado en hechos reales.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">135</span><div class="film-body"><div class="film-title">The Straight Story</div><div class="film-meta">Lynch · 1999</div><div class="film-desc">Un anciano cruza Iowa en un cortacésped para ver a su hermano enfermo. El Lynch más tierno.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">131</span><div class="film-body"><div class="film-title">Blue Velvet</div><div class="film-meta">Lynch · 1986</div><div class="film-desc">El sueño americano podrido por debajo. Lynch filma lo que vive bajo la superficie perfecta de los suburbios. En estado puro.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">132</span><div class="film-body"><div class="film-title">Wild At Heart</div><div class="film-meta">Lynch · 1990</div><div class="film-desc">Road movie violento y romántico. Palma de Oro en Cannes.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">133</span><div class="film-body"><div class="film-title">Twin Peaks: Fire Walk With Me</div><div class="film-meta">Lynch · 1992</div><div class="film-desc">Los últimos días de Laura Palmer. El Lynch más oscuro y más perturbador.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">134</span><div class="film-body"><div class="film-title">Lost Highway</div><div class="film-meta">Lynch · 1997</div><div class="film-desc">Lynch filma la identidad como un corredor sin salida. La lógica del sueño aplicada al noir. Perturbador desde el primer plano.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card essential" data-part="5" onclick="toggleWatched(this)"><span class="film-num">136</span><div class="film-body"><div class="film-title">Mulholland Drive</div><div class="film-meta">Lynch · 2001</div><div class="film-desc">El sueño de Hollywood que se convierte en pesadilla. La obra maestra de Lynch.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">129</span><div class="film-body"><div class="film-title">Eraserhead</div><div class="film-meta">Lynch · 1977</div><div class="film-desc">El origen. Industrial, onírico, perturbador. El cine como pesadilla.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">137</span><div class="film-body"><div class="film-title">Rabbits</div><div class="film-meta">Lynch · 2002</div><div class="film-desc">Tres humanos-conejo en un sitcom de otra dimensión. Ver después de Mulholland Drive.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">139</span><div class="film-body"><div class="film-title">Twin Peaks: The Missing Pieces</div><div class="film-meta">Lynch · 2014</div><div class="film-desc">Las escenas eliminadas de FWWM. Solo para completistas, pero con secuencias extraordinarias.</div><span class="film-tag">Lynch</span></div></div>
+      <div class="film-card" data-part="5" onclick="toggleWatched(this)"><span class="film-num">138</span><div class="film-body"><div class="film-title">Inland Empire</div><div class="film-meta">Lynch · 2006</div><div class="film-desc">Una actriz que no puede separar su vida del personaje. El Lynch más extremo y más libre.</div><span class="film-tag">Lynch</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE VI -->
+  <div class="part-header" data-part-section="6">
+    <span class="part-number">Parte VI</span>
+    <span class="part-title">Ciencia Ficción de Autor</span>
+  </div>
+
+  <div class="phase" data-part="6">
+    <div class="phase-header">
+      <span class="phase-num">20</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Sci-fi de autor</h2>
+        <p class="phase-desc">La ciencia ficción que usa el género para hablar de algo más grande. Narrativa, accesible, sin concesiones al espectáculo.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">243</span><div class="film-body"><div class="film-title">Everything Everywhere All at Once</div><div class="film-meta">Daniels · 2022</div><div class="film-desc">Los Daniels abrazan el caos con una energía que arrolla. Caótica, emocionante y enormemente popular. La entrada más accesible a la sección.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">122</span><div class="film-body"><div class="film-title">Donnie Darko</div><div class="film-meta">Kelly · 2001</div><div class="film-desc">Un adolescente, un conejo gigante y el fin del mundo. El sci-fi más perturbador de la generación Sundance.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">211</span><div class="film-body"><div class="film-title">Eternal Sunshine of the Spotless Mind</div><div class="film-meta">Gondry · 2004</div><div class="film-desc">Kaufman y Gondry convierten la neurología en emoción pura. El amor como algo que el cerebro no puede olvidar del todo.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">235</span><div class="film-body"><div class="film-title">Her</div><div class="film-meta">Jonze · 2013</div><div class="film-desc">Un hombre solitario se enamora de su sistema operativo. Sci-fi emocional y contemplativo sobre la soledad y el amor en la era digital.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">236</span><div class="film-body"><div class="film-title">After Yang</div><div class="film-meta">Kogonada · 2021</div><div class="film-desc">Kogonada filma la memoria, la pérdida y la identidad con una calma que pocas veces se ve. Silencioso y hermoso.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">216</span><div class="film-body"><div class="film-title">Moon</div><div class="film-meta">Duncan Jones · 2009</div><div class="film-desc">Un hombre solo en la luna. Sci-fi de cámara, íntimo y devastador. Sam Rockwell.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">237</span><div class="film-body"><div class="film-title">Spaceman</div><div class="film-meta">Renck · 2024</div><div class="film-desc">Adam Sandler solo en el espacio. La distancia, el silencio y lo que dejamos atrás. Contemplativo y extraño.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">231</span><div class="film-body"><div class="film-title">Civil War</div><div class="film-meta">Garland · 2024</div><div class="film-desc">Cuatro periodistas cruzan una América en guerra civil. Road movie distópico: Garland medita sobre la imagen y la violencia sin tomar partido.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">238</span><div class="film-body"><div class="film-title">The Vast of Night</div><div class="film-meta">Patterson · 2019</div><div class="film-desc">Nuevo México, 1950. Un DJ y una telefonista rastrean una frecuencia de radio inexplicable. Planos larguísimos, presupuesto de nada y una atmósfera de misterio que no abandona.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">143</span><div class="film-body"><div class="film-title">Children of Men</div><div class="film-meta">Cuarón · 2006</div><div class="film-desc">Cuarón filma el colapso civilizatorio con una urgencia que no da respiro. La película más necesaria de la colección.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">142</span><div class="film-body"><div class="film-title">Arrival</div><div class="film-meta">Villeneuve · 2016</div><div class="film-desc">Una lingüista intenta comunicarse con alienígenas. El tiempo como experiencia no lineal.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">212</span><div class="film-body"><div class="film-title">Ex Machina</div><div class="film-meta">Garland · 2014</div><div class="film-desc">Un hombre, una IA y una casa de diseño en medio de ninguna parte. Garland filma la conciencia artificial con frialdad clínica. Intimidad y terror.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">239</span><div class="film-body"><div class="film-title">Vivarium</div><div class="film-meta">Finnegan · 2019</div><div class="film-desc">Una pareja queda atrapada en un barrio residencial infinito del que no pueden escapar. Una sola idea kafkiana llevada hasta el límite. Perturbadora y geométrica.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">123</span><div class="film-body"><div class="film-title">Dark City</div><div class="film-meta">Proyas · 1998</div><div class="film-desc">Neo-noir sci-fi. Una ciudad donde nadie recuerda, controlada por fuerzas desconocidas.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card essential" data-part="6" onclick="toggleWatched(this)"><span class="film-num">144</span><div class="film-body"><div class="film-title">Blade Runner</div><div class="film-meta">Scott · 1982</div><div class="film-desc">Los replicantes y la pregunta de qué significa ser humano. El neo-noir definitivo del futuro.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">145</span><div class="film-body"><div class="film-title">Blade Runner 2049</div><div class="film-meta">Villeneuve · 2017</div><div class="film-desc">La secuela que no debería funcionar y es una obra maestra por derecho propio.</div><span class="film-tag">Sci-Fi</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="6">
+    <div class="phase-header">
+      <span class="phase-num">21</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Sci-fi contemplativo y experimental</h2>
+        <p class="phase-desc">El género llevado al límite del arthouse. Imagen, atmósfera y ambigüedad por encima de la narrativa.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">141</span><div class="film-body"><div class="film-title">Annihilation</div><div class="film-meta">Garland · 2018</div><div class="film-desc">Una expedición entra en una zona de mutación inexplicable. Horror y maravilla.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">240</span><div class="film-body"><div class="film-title">High Life</div><div class="film-meta">Denis · 2018</div><div class="film-desc">Prisioneros en una nave espacial rumbo a un agujero negro. Claire Denis convierte el espacio en cuerpo, deseo y horror. Robert Pattinson. El sci-fi más carnal de la colección.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">244</span><div class="film-body"><div class="film-title">Men</div><div class="film-meta">Garland · 2022</div><div class="film-desc">Una mujer sola en la campiña inglesa después de una tragedia. Garland en modo más experimental y perturbador. Folk horror alegórico que divide a partes iguales.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">213</span><div class="film-body"><div class="film-title">Possessor</div><div class="film-meta">B. Cronenberg · 2020</div><div class="film-desc">Brandon Cronenberg hereda el cuerpo de su padre. Violencia, identidad y el yo como territorio ocupado.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">241</span><div class="film-body"><div class="film-title">Infinity Pool</div><div class="film-meta">B. Cronenberg · 2023</div><div class="film-desc">Brandon Cronenberg más extremo y psicodélico que en Possessor. El privilegio como abismo. El placer y la culpa como única lógica.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">224</span><div class="film-body"><div class="film-title">Coherence</div><div class="film-meta">Byrkit · 2013</div><div class="film-desc">Una cena de amigos la noche que pasa un cometa. La tensión se instala y no abandona. Rodada sin guion con $50.000.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">140</span><div class="film-body"><div class="film-title">Primer</div><div class="film-meta">Carruth · 2004</div><div class="film-desc">Dos ingenieros construyen una máquina del tiempo en un garaje. El sci-fi de bajo presupuesto más inteligente.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">215</span><div class="film-body"><div class="film-title">Upstream Color</div><div class="film-meta">Carruth · 2013</div><div class="film-desc">El seguidor de Primer, más onírico y más difícil. Carruth filma la identidad rota y el amor que intenta recomponerla.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">242</span><div class="film-body"><div class="film-title">Crimes of the Future</div><div class="film-meta">Cronenberg · 2022</div><div class="film-desc">El último Cronenberg mayor: lento, hermético y radicalmente arthouse. El cuerpo como único territorio que queda. Su testamento.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card essential" data-part="6" onclick="toggleWatched(this)"><span class="film-num">214</span><div class="film-body"><div class="film-title">Under the Skin</div><div class="film-meta">Glazer · 2013</div><div class="film-desc">Un alien en el cuerpo de Scarlett Johansson recorre Escocia seleccionando víctimas. Arthouse puro. Hipnótica y perturbadora.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">234</span><div class="film-body"><div class="film-title">Flow</div><div class="film-meta">Zilbalodis · 2024</div><div class="film-desc">Un gato navega un mundo inundado sin palabras, sin humanos. Animación letona que filma el silencio y la supervivencia como Tarkovsky filmaba el tiempo.</div><span class="film-tag">Sci-Fi</span></div></div>
+      <div class="film-card" data-part="6" onclick="toggleWatched(this)"><span class="film-num">146</span><div class="film-body"><div class="film-title">The Beast</div><div class="film-meta">Bonello · 2023</div><div class="film-desc">Inteligencia artificial, memoria y amor en tres épocas distintas. El más reciente y más extraño.</div><span class="film-tag">Sci-Fi</span></div></div>
+    </div>
+  </div>
+
+  <!-- PARTE VII -->
+  <div class="part-header" data-part-section="7">
+    <span class="part-number">Parte VII</span>
+    <span class="part-title">El Gran Cine Europeo</span>
+  </div>
+
+  <div class="phase" data-part="7">
+    <div class="phase-header">
+      <span class="phase-num">22</span>
+      <div class="phase-info">
+        <h2 class="phase-title">El cine de autor que abre el mundo</h2>
+        <p class="phase-desc">El primer escalón del cine europeo de autor. Más accesible que Bergman o Tarkovsky.</p>
+
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">154</span><div class="film-body"><div class="film-title">Cinema Paradiso</div><div class="film-meta">Tornatore · 1988</div><div class="film-desc">Un director de cine recuerda su infancia en un pueblo siciliano. El amor al cine como tema.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">152</span><div class="film-body"><div class="film-title">Vertigo</div><div class="film-meta">Hitchcock · 1958</div><div class="film-desc">El Hitchcock más personal. Obsesión, identidad, el pasado que no pasa.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">155</span><div class="film-body"><div class="film-title">I'm Still Here</div><div class="film-meta">Salles · 2024</div><div class="film-desc">Brasil, 1971. Una familia destruida por la dictadura. Política, memoria y resistencia.</div><span class="film-tag">Latinoamérica</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">226</span><div class="film-body"><div class="film-title">Alice in the Cities</div><div class="film-meta">Wenders · 1974</div><div class="film-desc">Un periodista alemán y una niña sola cruzan América buscando una dirección. El Wenders más íntimo, el origen de Paris, Texas.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card essential" data-part="7" onclick="toggleWatched(this)"><span class="film-num">148</span><div class="film-body"><div class="film-title">Paris, Texas</div><div class="film-meta">Wenders · 1984</div><div class="film-desc">Un hombre surge del desierto. Reencuentro imposible. Ry Cooder en la guitarra.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">200</span><div class="film-body"><div class="film-title">Los paraguas de Cherburgo</div><div class="film-meta">Demy · 1964</div><div class="film-desc">Todo el diálogo es cantado. Un amor imposible en una ciudad gris bajo la lluvia. La Nouvelle Vague en technicolor.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">171</span><div class="film-body"><div class="film-title">Hable con ella</div><div class="film-meta">Almodóvar · 2002</div><div class="film-desc">Almodóvar en su momento más contenido y más libre. Amor, obsesión y una ternura imposible de explicar.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">246</span><div class="film-body"><div class="film-title">Portrait of a Lady on Fire</div><div class="film-meta">Sciamma · 2019</div><div class="film-desc">Bretaña, 1770. Sciamma filma el deseo, la mirada y lo que no se puede decir con una precisión que pocas veces se ve. Una de las mejores películas de la última década.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">184</span><div class="film-body"><div class="film-title">Un prophète</div><div class="film-meta">Audiard · 2009</div><div class="film-desc">Un joven árabe entra en prisión sin nada y sale convertido en otra cosa. Crime de autor puro.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">179</span><div class="film-body"><div class="film-title">Cléo de 5 à 7</div><div class="film-meta">Varda · 1962</div><div class="film-desc">Una cantante espera los resultados de una biopsia. Dos horas en tiempo real por París, la muerte y la belleza.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">150</span><div class="film-body"><div class="film-title">Three Colors: White</div><div class="film-meta">Kieślowski · 1994</div><div class="film-desc">La trilogía en modo comedia negra. La más ligera de las tres, pero igualmente afilada.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">151</span><div class="film-body"><div class="film-title">Three Colors: Red</div><div class="film-meta">Kieślowski · 1994</div><div class="film-desc">Un juez retirado y una modelo joven. El cierre más emotivo y más hermoso de la trilogía.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">149</span><div class="film-body"><div class="film-title">Three Colors: Blue</div><div class="film-meta">Kieślowski · 1993</div><div class="film-desc">Kieślowski sobre la libertad y el duelo. Juliette Binoche en uno de los mejores trabajos de la trilogía.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">153</span><div class="film-body"><div class="film-title">À bout de souffle</div><div class="film-meta">Godard · 1960</div><div class="film-desc">El manifiesto de la Nouvelle Vague. La película que hace posible todo el cine indie que vino después.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">147</span><div class="film-body"><div class="film-title">Wings of Desire</div><div class="film-meta">Wenders · 1987</div><div class="film-desc">Ángeles invisibles escuchan los pensamientos de los berlineses. Poesía filmada.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">174</span><div class="film-body"><div class="film-title">Beau Travail</div><div class="film-meta">Claire Denis · 1999</div><div class="film-desc">Legionarios franceses en Djibouti. Cuerpos, disciplina y deseo sin palabras.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">187</span><div class="film-body"><div class="film-title">La ciénaga</div><div class="film-meta">Lucrecia Martel · 2001</div><div class="film-desc">Una familia argentina en verano, lánguida y en decadencia. Atmósfera densa, sin argumento obvio.</div><span class="film-tag">Latinoamérica</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">194</span><div class="film-body"><div class="film-title">La Noire de...</div><div class="film-meta">Sembène · 1966</div><div class="film-desc">Una joven senegalesa emigra a Francia como sirvienta. El primer largometraje africano subsahariano.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">188</span><div class="film-body"><div class="film-title">Sunrise: A Song of Two Humans</div><div class="film-meta">Murnau · 1927</div><div class="film-desc">Murnau filma el amor y la reconciliación con una pureza que el cine nunca ha vuelto a alcanzar. La imagen como poesía pura: la obra cumbre del cine mudo.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">192</span><div class="film-body"><div class="film-title">El año pasado en Marienbad</div><div class="film-meta">Resnais · 1961</div><div class="film-desc">Un hombre insiste a una mujer en que ya se conocían. La memoria, el deseo y el tiempo hechos arquitectura.</div><span class="film-tag">Europa</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="7">
+    <div class="phase-header">
+      <span class="phase-num">23</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Cine sin catarsis</h2>
+        <p class="phase-desc">El cine europeo que confronta, que incomoda, que no da respuestas.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">156</span><div class="film-body"><div class="film-title">La Dolce Vita</div><div class="film-meta">Fellini · 1960</div><div class="film-desc">Roma, el exceso, el vacío y la búsqueda de sentido. El más accesible de esta fase.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">217</span><div class="film-body"><div class="film-title">La Grande Bellezza</div><div class="film-meta">Sorrentino · 2013</div><div class="film-desc">Un escritor romano de 65 años recorre la ciudad y su propia vida. La respuesta contemporánea a La Dolce Vita: misma Roma, mismo vacío, medio siglo después.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">228</span><div class="film-body"><div class="film-title">The Zone of Interest</div><div class="film-meta">Glazer · 2023</div><div class="film-desc">La familia del comandante de Auschwitz vive en una casa con jardín junto al campo. El horror fuera de campo, en el sonido. Oscar mejor película internacional.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">247</span><div class="film-body"><div class="film-title">Aftersun</div><div class="film-meta">Wells · 2022</div><div class="film-desc">Un padre y su hija en vacaciones. Charlotte Wells debuta filmando la memoria y el tiempo con una delicadeza que rompe. Una de las más aclamadas de la última década.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card essential" data-part="7" onclick="toggleWatched(this)"><span class="film-num">158</span><div class="film-body"><div class="film-title">Caché</div><div class="film-meta">Haneke · 2005</div><div class="film-desc">Una familia recibe vídeos anónimos de su propia casa. Culpa colonial y vigilancia.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">180</span><div class="film-body"><div class="film-title">Ali: Miedo devora el alma</div><div class="film-meta">Fassbinder · 1974</div><div class="film-desc">Un inmigrante marroquí y una limpiadora alemana mayor se enamoran. Europa y sus prejuicios desnudos.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">183</span><div class="film-body"><div class="film-title">4 meses, 3 semanas, 2 días</div><div class="film-meta">Mungiu · 2007</div><div class="film-desc">Rumanía comunista, una noche imposible. Tensión sin música ni efectos.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">157</span><div class="film-body"><div class="film-title">8½</div><div class="film-meta">Fellini · 1963</div><div class="film-desc">El artista en crisis que no puede crear. La meta-ficción hecha cine. Influyó directamente en Lynch, Kaufman y PTA.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">177</span><div class="film-body"><div class="film-title">Pickpocket</div><div class="film-meta">Bresson · 1959</div><div class="film-desc">Un ladrón de carteras en París. Minimalismo radical: manos, gestos, y al final la gracia.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">159</span><div class="film-body"><div class="film-title">Melancholia</div><div class="film-meta">Von Trier · 2011</div><div class="film-desc">El fin del mundo como alivio. La película más hermosa y más pesimista de toda la colección.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">248</span><div class="film-body"><div class="film-title">Tár</div><div class="film-meta">Field · 2022</div><div class="film-desc">Lydia Tár en la cima de la dirección de orquesta. Todd Field construye una película con la frialdad y la precisión de la música que filma. Cate Blanchett en estado de gracia.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">209</span><div class="film-body"><div class="film-title">Dogville</div><div class="film-meta">Von Trier · 2003</div><div class="film-desc">Sin decorados, solo líneas en el suelo. Nicole Kidman en un pueblo americano que la devora. Von Trier más radical que nunca.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">185</span><div class="film-body"><div class="film-title">Teorema</div><div class="film-meta">Pasolini · 1968</div><div class="film-desc">Un extraño llega a una familia burguesa milanesa y la destruye. Provocación intelectual y visual.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">176</span><div class="film-body"><div class="film-title">L'Avventura</div><div class="film-meta">Antonioni · 1960</div><div class="film-desc">Antonioni filma el vacío, la distancia y la incomunicación como si fueran los únicos temas posibles. El vacío como protagonista.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">175</span><div class="film-body"><div class="film-title">Once Upon a Time in Anatolia</div><div class="film-meta">Ceylan · 2011</div><div class="film-desc">Policías y médicos buscan un cadáver por la estepa turca de noche. La investigación como meditación.</div><span class="film-tag">Europa</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">178</span><div class="film-body"><div class="film-title">Jeanne Dielman, 23 quai du Commerce</div><div class="film-meta">Akerman · 1975</div><div class="film-desc">Tres días en la vida de una ama de casa. La rutina como prisión, el tiempo real como arma.</div><span class="film-tag">Europa</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="7">
+    <div class="phase-header">
+      <span class="phase-num">24</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Bergman</h2>
+        <p class="phase-desc">Todo el recorrido anterior te prepara para su austeridad.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">160</span><div class="film-body"><div class="film-title">Wild Strawberries</div><div class="film-meta">Bergman · 1957</div><div class="film-desc">Un anciano repasa su vida en un viaje largo. El Bergman más cálido y más directo.</div><span class="film-tag">Bergman</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">161</span><div class="film-body"><div class="film-title">The Seventh Seal</div><div class="film-meta">Bergman · 1957</div><div class="film-desc">Un caballero medieval juega al ajedrez con la Muerte. La imagen más famosa del cine de arte.</div><span class="film-tag">Bergman</span></div></div>
+      <div class="film-card essential" data-part="7" onclick="toggleWatched(this)"><span class="film-num">162</span><div class="film-body"><div class="film-title">Persona</div><div class="film-meta">Bergman · 1966</div><div class="film-desc">Dos mujeres cuyas identidades se fusionan. Influyó directamente en Lynch y Aster.</div><span class="film-tag">Bergman</span></div></div>
+      <div class="film-card opcional" data-part="7" onclick="toggleWatched(this)"><span class="film-num">190</span><div class="film-body"><div class="film-title">Ordet</div><div class="film-meta">Dreyer · 1955</div><div class="film-desc">Una familia de granjeros daneses dividida por la fe. El final más perturbador y esperanzador del cine.</div><span class="film-tag">Bergman</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="7">
+    <div class="phase-header">
+      <span class="phase-num">25</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Tarkovsky: la cumbre</h2>
+        <p class="phase-desc">Tarkovsky no narra — convoca. El cine como acto de fe, de paciencia y de silencio.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">163</span><div class="film-body"><div class="film-title">Solaris</div><div class="film-meta">Tarkovsky · 1972</div><div class="film-desc">La más accesible de Tarkovsky. Espacio, memoria y lo que arrastramos sin poder soltar. Ciencia ficción como estado del alma.</div><span class="film-tag">Tarkovsky</span></div></div>
+      <div class="film-card essential" data-part="7" onclick="toggleWatched(this)"><span class="film-num">165</span><div class="film-body"><div class="film-title">Stalker</div><div class="film-meta">Tarkovsky · 1979</div><div class="film-desc">La Zona. Tres hombres entran en un lugar prohibido. Tarkovsky filma el tiempo, la fe y el miedo con una paciencia que transforma. La cumbre.</div><span class="film-tag">Tarkovsky</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">198</span><div class="film-body"><div class="film-title">Leviathan</div><div class="film-meta">Zvyagintsev · 2014</div><div class="film-desc">Un hombre lucha contra el estado ruso para conservar su casa. El Tarkovsky contemporáneo sin misticismo.</div><span class="film-tag">Tarkovsky</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">172</span><div class="film-body"><div class="film-title">Werckmeister Harmonies</div><div class="film-meta">Béla Tarr · 2000</div><div class="film-desc">Una ballena gigante llega a una pequeña ciudad húngara. El fin del mundo en blanco y negro.</div><span class="film-tag">Tarkovsky</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">164</span><div class="film-body"><div class="film-title">The Mirror</div><div class="film-meta">Tarkovsky · 1975</div><div class="film-desc">Autobiográfica, no lineal, poética. Imágenes de infancia y guerra entrelazadas.</div><span class="film-tag">Tarkovsky</span></div></div>
+    </div>
+  </div>
+
+  <div class="phase" data-part="7">
+    <div class="phase-header">
+      <span class="phase-num">26</span>
+      <div class="phase-info">
+        <h2 class="phase-title">Kubrick: el cierre cósmico</h2>
+        <p class="phase-desc">Del horror, pasando por el erotismo y el caos humano, hasta el silencio del universo.</p>
+      </div>
+    </div>
+    <div class="film-grid">
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">167</span><div class="film-body"><div class="film-title">A Clockwork Orange</div><div class="film-meta">Kubrick · 1971</div><div class="film-desc">Ultraviolencia, libre albedrío y el Estado. Punk y clásico a la vez.</div><span class="film-tag">Kubrick</span></div></div>
+      <div class="film-card" data-part="7" onclick="toggleWatched(this)"><span class="film-num">166</span><div class="film-body"><div class="film-title">Eyes Wide Shut</div><div class="film-meta">Kubrick · 1999</div><div class="film-desc">Una noche que se extiende hasta lo imposible. El Kubrick más íntimo y más inquietante. Su último film.</div><span class="film-tag">Kubrick</span></div></div>
+      <div class="film-card essential" data-part="7" onclick="toggleWatched(this)"><span class="film-num">168</span><div class="film-body"><div class="film-title">2001: A Space Odyssey</div><div class="film-meta">Kubrick · 1968</div><div class="film-desc">El monolito. El silencio. El big bang y el más allá. El punto final perfecto de cualquier cinemateca.</div><span class="film-tag">Kubrick</span></div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOTAL = 247;
+let watchedSet = new Set(JSON.parse(localStorage.getItem('watched') || '[]'));
+
+// --- Tags por número de película ---
+const FILM_TAGS = {
+  // PARTE I — Indie Americano
+  1:  ['comedia', 'drama'],
+  2:  ['experimental'],
+  3:  ['road-movie', 'romance', 'drama'],
+  4:  ['comedia', 'drama'],
+  5:  ['comedia', 'drama'],
+  6:  ['romance', 'drama'],
+  7:  ['comedia', 'drama'],
+  8:  ['comedia', 'drama'],
+  9:  ['comedia', 'drama'],
+  10: ['drama'],
+  11: ['romance', 'drama'],
+  12: ['drama'],
+  13: ['romance', 'drama'],
+  14: ['romance', 'drama'],
+  15: ['romance', 'drama'],
+  16: ['comedia', 'drama'],
+  17: ['crime', 'drama'],
+  18: ['drama'],
+  19: ['western', 'b-n', 'drama'],
+  20: ['romance', 'drama'],
+  21: ['romance', 'drama', 'horror'],
+  22: ['drama'],
+  23: ['comedia', 'drama'],
+  24: ['road-movie', 'drama'],
+  25: ['drama'],
+  26: ['western', 'drama'],
+  27: ['romance', 'drama'],
+  28: ['historico', 'drama'],
+  29: ['thriller', 'drama'],
+  30: ['sci-fi', 'road-movie'],
+  31: ['experimental', 'drama'],
+  32: ['experimental', 'drama'],
+  33: ['comedia', 'drama'],
+  34: ['drama'],
+  35: ['comedia', 'drama'],
+  36: ['crime', 'drama'],
+  37: ['road-movie', 'drama'],
+  38: ['road-movie', 'drama'],
+  // PARTE II — Crime, Thriller y Neo-Noir
+  39: ['crime', 'thriller'],
+  40: ['crime', 'comedia'],
+  41: ['crime', 'thriller', 'drama'],
+  42: ['crime', 'thriller', 'drama'],
+  43: ['crime', 'thriller'],
+  44: ['thriller'],
+  45: ['thriller', 'drama'],
+  46: ['crime', 'thriller'],
+  47: ['crime', 'thriller', 'western'],
+  48: ['crime', 'drama'],
+  49: ['historico', 'comedia', 'drama'],
+  50: ['drama'],
+  51: ['romance', 'comedia'],
+  52: ['historico', 'drama'],
+  53: ['historico', 'drama'],
+  54: ['crime', 'comedia'],
+  55: ['romance', 'drama'],
+  56: ['historico', 'thriller', 'drama'],
+  57: ['historico', 'drama'],
+  58: ['western', 'drama'],
+  59: ['western', 'drama'],
+  60: ['historico', 'crime', 'drama'],
+  61: ['historico', 'drama'],
+  // PARTE III — Cine Asiático
+  62: ['romance', 'drama'],
+  63: ['romance', 'comedia', 'drama'],
+  64: ['crime', 'drama'],
+  65: ['romance', 'drama'],
+  66: ['romance', 'drama'],
+  67: ['sci-fi', 'romance', 'drama'],
+  68: ['thriller', 'historico', 'drama'],
+  69: ['crime', 'thriller', 'drama'],
+  70: ['crime', 'thriller'],
+  71: ['crime', 'thriller', 'drama'],
+  72: ['romance', 'comedia'],
+  73: ['horror', 'romance', 'drama'],
+  74: ['horror', 'thriller'],
+  75: ['thriller', 'historico', 'drama'],
+  76: ['thriller', 'romance', 'drama'],
+  77: ['crime', 'thriller', 'drama'],
+  78: ['crime', 'thriller', 'drama'],
+  79: ['thriller', 'comedia'],
+  80: ['comedia'],
+  81: ['comedia', 'drama'],
+  82: ['drama'],
+  83: ['drama'],
+  84: ['anime', 'sci-fi'],
+  85: ['anime', 'sci-fi'],
+  86: ['anime', 'thriller', 'horror'],
+  87: ['anime', 'sci-fi'],
+  88: ['experimental', 'drama'],
+  89: ['road-movie', 'drama'],
+  90: ['drama'],
+  91: ['road-movie', 'drama'],
+  92: ['experimental', 'drama'],
+  // PARTE IV — Horror
+  93: ['horror', 'thriller', 'drama'],
+  94: ['horror', 'sci-fi'],
+  95: ['horror', 'drama'],
+  96: ['horror', 'comedia'],
+  97: ['horror', 'comedia'],
+  98: ['horror', 'sci-fi'],
+  99: ['horror', 'sci-fi'],
+  100: ['horror', 'historico'],
+  101: ['horror', 'comedia'],
+  102: ['horror', 'thriller', 'crime'],
+  103: ['horror', 'comedia'],
+  104: ['thriller', 'horror'],
+  105: ['horror', 'drama'],
+  106: ['horror', 'historico'],
+  107: ['horror', 'thriller'],
+  108: ['horror', 'sci-fi'],
+  109: ['horror', 'historico'],
+  110: ['horror', 'drama'],
+  111: ['horror', 'b-n', 'drama'],
+  112: ['horror'],
+  113: ['horror', 'sci-fi'],
+  114: ['horror', 'drama'],
+  115: ['drama', 'experimental'],
+  116: ['crime', 'drama'],
+  // PARTE V — Surrealismo
+  117: ['comedia', 'experimental'],
+  118: ['comedia', 'drama'],
+  119: ['sci-fi', 'comedia'],
+  120: ['experimental'],
+  121: ['comedia', 'drama'],
+  122: ['sci-fi', 'drama'],
+  123: ['sci-fi', 'thriller'],
+  124: ['experimental', 'drama'],
+  125: ['thriller', 'b-n'],
+  126: ['experimental', 'drama'],
+  127: ['comedia'],
+  128: ['experimental', 'drama'],
+  129: ['horror', 'experimental', 'b-n'],
+  130: ['historico', 'b-n', 'drama'],
+  131: ['thriller', 'drama'],
+  132: ['road-movie', 'crime'],
+  133: ['horror', 'thriller', 'drama'],
+  134: ['thriller', 'experimental', 'drama'],
+  135: ['road-movie', 'drama'],
+  136: ['thriller', 'experimental', 'drama'],
+  137: ['experimental', 'horror'],
+  138: ['experimental', 'drama'],
+  139: ['horror', 'drama'],
+  // PARTE VI — Sci-Fi
+  140: ['sci-fi', 'thriller'],
+  141: ['sci-fi', 'horror'],
+  142: ['sci-fi', 'drama'],
+  143: ['sci-fi', 'thriller', 'drama'],
+  144: ['sci-fi', 'thriller'],
+  145: ['sci-fi', 'drama'],
+  146: ['sci-fi', 'romance', 'drama'],
+  // PARTE VII — Europa
+  147: ['romance', 'b-n', 'drama'],
+  148: ['road-movie', 'romance', 'drama'],
+  149: ['romance', 'drama'],
+  150: ['comedia', 'drama'],
+  151: ['romance', 'drama'],
+  152: ['thriller', 'romance'],
+  153: ['crime', 'b-n', 'drama'],
+  154: ['romance', 'historico', 'drama'],
+  155: ['historico', 'drama'],
+  156: ['b-n', 'drama'],
+  157: ['experimental', 'b-n', 'drama'],
+  158: ['thriller', 'drama'],
+  159: ['sci-fi', 'drama'],
+  160: ['b-n', 'road-movie', 'drama'],
+  161: ['historico', 'b-n', 'drama'],
+  162: ['experimental', 'b-n', 'drama'],
+  163: ['sci-fi', 'drama'],
+  164: ['experimental', 'drama'],
+  165: ['sci-fi', 'drama'],
+  166: ['thriller', 'drama'],
+  167: ['sci-fi', 'crime', 'drama'],
+  168: ['sci-fi'],
+  169: ['experimental', 'drama'],
+  170: ['road-movie', 'crime', 'drama', 'historico'],
+  // NUEVAS INCORPORACIONES (171–200)
+  171: ['drama', 'romance'],
+  172: ['experimental', 'drama', 'b-n'],
+  173: ['drama'],
+  174: ['drama', 'experimental'],
+  175: ['drama', 'thriller'],
+  176: ['drama', 'experimental'],
+  177: ['crime', 'drama', 'b-n'],
+  178: ['experimental', 'drama'],
+  179: ['drama', 'b-n'],
+  180: ['drama', 'romance'],
+  182: ['experimental', 'drama'],
+  183: ['drama', 'thriller'],
+  184: ['crime', 'drama'],
+  185: ['drama', 'experimental'],
+  186: ['drama'],
+  187: ['drama'],
+  188: ['drama', 'romance', 'b-n'],
+  189: ['drama'],
+  190: ['drama', 'b-n'],
+  191: ['drama', 'b-n'],
+  192: ['experimental', 'b-n'],
+  193: ['drama', 'historico'],
+  194: ['drama', 'b-n'],
+  195: ['experimental', 'road-movie'],
+  196: ['crime', 'drama'],
+  197: ['experimental', 'drama'],
+  198: ['drama'],
+  199: ['drama', 'thriller'],
+  200: ['romance', 'drama'],
+  201: ['drama', 'indie'],
+  202: ['drama', 'indie', 'road-movie'],
+  203: ['noir', 'comedia'],
+  204: ['surreal', 'comedia'],
+  205: ['surreal', 'thriller'],
+  206: ['surreal', 'horror'],
+  207: ['thriller', 'drama'],
+  208: ['surreal', 'comedia', 'drama'],
+  209: ['drama', 'experimental'],
+  210: ['drama', 'b-n'],
+  211: ['sci-fi', 'romance', 'drama'],
+  212: ['sci-fi', 'thriller'],
+  213: ['sci-fi', 'horror'],
+  214: ['sci-fi', 'experimental'],
+  215: ['sci-fi', 'experimental'],
+  216: ['sci-fi', 'drama'],
+  217: ['drama', 'experimental'],
+  // NUEVAS INCORPORACIONES (218–226)
+  218: ['road-movie', 'b-n', 'drama'],
+  219: ['road-movie', 'comedia', 'b-n', 'drama'],
+  220: ['road-movie', 'drama'],
+  221: ['road-movie', 'drama'],
+  222: ['drama', 'experimental'],
+  223: ['road-movie', 'drama'],
+  224: ['sci-fi', 'thriller'],
+  225: ['experimental', 'drama'],
+  226: ['road-movie', 'drama', 'b-n'],
+  227: ['drama'],
+  228: ['experimental', 'drama', 'historico'],
+  229: ['crime', 'drama', 'historico'],
+  230: ['sci-fi', 'comedia', 'drama'],
+  231: ['sci-fi', 'road-movie', 'thriller'],
+  232: ['crime', 'comedia', 'drama'],
+  233: ['drama', 'experimental'],
+  234: ['sci-fi', 'experimental', 'anime'],
+  235: ['sci-fi', 'romance', 'drama'],
+  236: ['sci-fi', 'drama', 'romance'],
+  237: ['sci-fi', 'drama'],
+  238: ['sci-fi', 'thriller'],
+  239: ['sci-fi', 'horror', 'experimental'],
+  240: ['sci-fi', 'experimental', 'horror'],
+  241: ['sci-fi', 'horror', 'experimental'],
+  242: ['sci-fi', 'experimental'],
+  243: ['sci-fi', 'comedia', 'drama'],
+  244: ['sci-fi', 'horror', 'experimental'],
+  245: ['drama', 'experimental'],
+  246: ['romance', 'drama', 'historico'],
+  247: ['drama'],
+  248: ['drama', 'thriller'],
+};
+
+const GENRE_LABELS = {
+  'thriller': 'Thriller', 'crime': 'Crime', 'horror': 'Horror',
+  'sci-fi': 'Sci-Fi', 'romance': 'Romance', 'comedia': 'Comedia',
+  'western': 'Western', 'anime': 'Anime', 'experimental': 'Experimental',
+  'road-movie': 'Road Movie', 'historico': 'Histórico', 'b-n': 'B&N', 'drama': 'Drama',
+};
+
+// --- Estado de filtros ---
+let activePart = 'all';
+let activeGenres = new Set();
+let activeDirector = '';
+let activeDec = 'all';
+let searchQ = '';
+
+// --- Helpers ---
+function updateProgress() {
+  const count = watchedSet.size;
+  const pct = (count / TOTAL) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = count + ' / ' + TOTAL;
+}
+
+function getCardId(card) {
+  return card.querySelector('.film-num').textContent.trim() + '_' + card.querySelector('.film-title').textContent.trim();
+}
+
+function toggleWatched(card) {
+  const id = getCardId(card);
+  if (watchedSet.has(id)) {
+    watchedSet.delete(id);
+    card.classList.remove('watched');
+    showToast('Desmarcada');
+  } else {
+    watchedSet.add(id);
+    card.classList.add('watched');
+    showToast('¡Vista! ✓');
+  }
+  localStorage.setItem('watched', JSON.stringify([...watchedSet]));
+  updateProgress();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// --- Lógica de filtrado combinada ---
+function applyFilters() {
+  document.querySelectorAll('.film-card').forEach(card => {
+    const partMatch = activePart === 'all' || card.dataset.part === activePart;
+    const tags = card.dataset.tags ? card.dataset.tags.split(',') : [];
+    const genreMatch = activeGenres.size === 0 || [...activeGenres].every(g => tags.includes(g));
+    const director = card.dataset.director || '';
+    const dirMatch = !activeDirector || director === activeDirector;
+    const decadeMatch = activeDec === 'all' || card.dataset.decade === activeDec;
+    const cardText = card.textContent.toLowerCase();
+    const searchMatch = !searchQ || cardText.includes(searchQ);
+    card.style.display = (partMatch && genreMatch && dirMatch && decadeMatch && searchMatch) ? '' : 'none';
+  });
+
+  document.querySelectorAll('.phase').forEach(phase => {
+    const any = [...phase.querySelectorAll('.film-card')].some(c => c.style.display !== 'none');
+    phase.style.display = any ? '' : 'none';
+  });
+
+  document.querySelectorAll('.part-header').forEach(h => {
+    const sec = h.dataset.partSection;
+    const anyPhase = [...document.querySelectorAll(`.phase[data-part="${sec}"]`)].some(p => p.style.display !== 'none');
+    h.style.display = anyPhase ? '' : 'none';
+  });
+}
+
+// --- Inicializar cards: data-tags, data-director y pills visuales ---
+document.querySelectorAll('.film-card').forEach(card => {
+  const num = parseInt(card.querySelector('.film-num').textContent.trim());
+  const tags = FILM_TAGS[num] || [];
+  card.dataset.tags = tags.join(',');
+
+  // Extraer director y año del film-meta
+  const metaEl = card.querySelector('.film-meta');
+  const metaText = metaEl ? metaEl.textContent : '';
+  const director = metaText.includes('·') ? metaText.split('·')[0].trim() : '';
+  card.dataset.director = director;
+  const yearMatch = metaText.match(/\b(19|20)\d{2}\b/);
+  const year = yearMatch ? parseInt(yearMatch[0]) : 0;
+  card.dataset.decade = year ? String(Math.floor(year / 10) * 10) : '';
+
+  // Inyectar pills de género visibles en la card
+  const visibleTags = tags.filter(t => GENRE_LABELS[t]);
+  if (visibleTags.length > 0) {
+    const tagsEl = document.createElement('div');
+    tagsEl.className = 'film-genre-tags';
+    visibleTags.forEach(tag => {
+      const pill = document.createElement('span');
+      pill.className = 'film-genre-pill';
+      pill.textContent = GENRE_LABELS[tag];
+      tagsEl.appendChild(pill);
+    });
+    card.querySelector('.film-body').appendChild(tagsEl);
+  }
+
+  // Restaurar estado visto
+  if (watchedSet.has(getCardId(card))) card.classList.add('watched');
+});
+
+updateProgress();
+
+// --- Construir select de directores ---
+const directors = new Set();
+document.querySelectorAll('.film-card').forEach(card => {
+  if (card.dataset.director) directors.add(card.dataset.director);
+});
+const select = document.getElementById('directorSelect');
+[...directors].sort().forEach(dir => {
+  const opt = document.createElement('option');
+  opt.value = dir;
+  opt.textContent = dir;
+  select.appendChild(opt);
+});
+
+// --- Eventos de filtro por parte ---
+document.querySelectorAll('.filter-btn:not(.genre-btn):not(.decade-btn)').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn:not(.genre-btn):not(.decade-btn)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activePart = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+// --- Eventos de filtro por género (multi-selección) ---
+document.querySelectorAll('.genre-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const genre = btn.dataset.genre;
+    if (activeGenres.has(genre)) {
+      activeGenres.delete(genre);
+      btn.classList.remove('active');
+    } else {
+      activeGenres.add(genre);
+      btn.classList.add('active');
+    }
+    applyFilters();
+  });
+});
+
+// --- Evento de filtro por director ---
+document.getElementById('directorSelect').addEventListener('change', function() {
+  activeDirector = this.value;
+  applyFilters();
+});
+
+// --- Eventos de filtro por década ---
+document.querySelectorAll('.decade-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.decade-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeDec = btn.dataset.decade;
+    applyFilters();
+  });
+});
+
+// --- Evento de búsqueda ---
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchQ = this.value.toLowerCase().trim();
+  applyFilters();
+});
+
+// --- Intersection observer para animaciones ---
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.phase').forEach(p => obs.observe(p));
+
+// ── Sorpréndeme ───────────────────────────────────────────
+document.getElementById('surpriseBtn').addEventListener('click', surpriseMe);
+
+function surpriseMe() {
+  const unwatched = Array.from(document.querySelectorAll('.film-card'))
+    .filter(c => !c.classList.contains('watched') && !c.classList.contains('opcional'));
+  if (!unwatched.length) return;
+  showSurprise(unwatched[Math.floor(Math.random() * unwatched.length)]);
+}
+
+function showSurprise(card) {
+  const d = getFilmData(card);
+  const tags = FILM_TAGS[d.num] || [];
+
+  const existing = document.getElementById('similar-overlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'similar-overlay';
+  overlay.id = 'similar-overlay';
+
+  const modal = document.createElement('div');
+  modal.className = 'surprise-modal';
+  modal.innerHTML = `
+    <div class="surprise-esta-noche">Esta noche</div>
+    <div class="surprise-num">#${d.num}</div>
+    <div class="surprise-title">${d.title}</div>
+    <div class="surprise-meta">${d.meta}</div>
+    <div class="surprise-desc">${d.desc}</div>
+    <div class="surprise-tags">${tags.map(t => `<span class="surprise-tag">${t}</span>`).join('')}</div>
+    <div class="surprise-actions">
+      <button class="surprise-reroll" id="surprise-reroll">↺ Otra</button>
+      <button class="surprise-go" id="surprise-go">Ir a la película →</button>
+    </div>
+  `;
+
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+
+  document.getElementById('surprise-reroll').addEventListener('click', () => { overlay.remove(); surpriseMe(); });
+  document.getElementById('surprise-go').addEventListener('click', () => {
+    overlay.remove();
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.style.transition = 'box-shadow 0.5s';
+    card.style.boxShadow = '0 0 0 2px rgba(201,168,76,0.8)';
+    setTimeout(() => { card.style.boxShadow = ''; }, 2500);
+  });
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  document.addEventListener('keydown', function esc(e) {
+    if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', esc); }
+  });
+}
+
+// ── Similar films ──────────────────────────────────────────
+document.querySelectorAll('.film-card').forEach(card => {
+  const btn = document.createElement('button');
+  btn.className = 'similar-btn';
+  btn.innerHTML = '≈';
+  btn.title = 'Películas similares';
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    showSimilar(card);
+  });
+  card.appendChild(btn);
+});
+
+function getFilmData(card) {
+  const num = parseInt(card.querySelector('.film-num').textContent);
+  const title = card.querySelector('.film-title').textContent;
+  const meta = card.querySelector('.film-meta').textContent;
+  const desc = card.querySelector('.film-desc').textContent;
+  const part = card.dataset.part;
+  const tags = FILM_TAGS[num] || [];
+  const director = meta.split('·')[0].trim();
+  return { num, title, meta, desc, part, tags, director };
+}
+
+function showSimilar(sourceCard) {
+  const source = getFilmData(sourceCard);
+  const scored = Array.from(document.querySelectorAll('.film-card'))
+    .filter(c => parseInt(c.querySelector('.film-num').textContent) !== source.num)
+    .map(c => {
+      const d = getFilmData(c);
+      let score = 0;
+      const matchedTags = [];
+      source.tags.forEach(tag => {
+        if (d.tags.includes(tag)) { score += 3; matchedTags.push(tag); }
+      });
+      if (d.part === source.part) score += 2;
+      if (d.director === source.director) score += 4;
+      return { ...d, score, matchedTags };
+    })
+    .filter(d => d.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  const existing = document.getElementById('similar-overlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'similar-overlay';
+  overlay.id = 'similar-overlay';
+
+  const modal = document.createElement('div');
+  modal.className = 'similar-modal';
+  modal.innerHTML = `
+    <div class="similar-header">
+      <div>
+        <div class="similar-label">Si te gustó</div>
+        <div class="similar-source-title">${source.title}</div>
+      </div>
+      <button class="similar-close" id="similar-close">✕</button>
+    </div>
+    <div class="similar-list">
+      ${scored.map(r => `
+        <div class="similar-rec">
+          <div class="similar-rec-num">#${r.num}</div>
+          <div class="similar-rec-body">
+            <div class="similar-rec-title">${r.title}</div>
+            <div class="similar-rec-meta">${r.meta}</div>
+            <div class="similar-rec-desc">${r.desc}</div>
+            <div class="similar-rec-tags">
+              ${r.tags.map(t => `<span class="similar-rec-tag ${r.matchedTags.includes(t) ? 'match' : ''}">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  overlay.appendChild(modal);
+  document.body.appendChild(overlay);
+
+  document.getElementById('similar-close').addEventListener('click', () => overlay.remove());
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+  document.addEventListener('keydown', function esc(e) {
+    if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', esc); }
+  });
+}
+</script>
+</body>
+</html>
