@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Primavera Sound Lineups - Maps - Timetables</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 70px;
+            }
+
+            body {
+                background-color: #0d0d1a;
+                color: #e0e0e0;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+                line-height: 1.6;
+            }
+
+            /* ── NAV STICKY + GLASSMORPHISM ── */
+            nav {
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                background: rgba(13, 13, 26, 0.85);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                padding: 12px 20px;
+            }
+
+            nav .nav-links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px 4px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            nav a {
+                text-decoration: none;
+                color: #8a8aff;
+                font-weight: 600;
+                font-size: 14px;
+                padding: 4px 10px;
+                border-radius: 6px;
+                transition: all 0.2s ease;
+            }
+
+            nav a:hover {
+                color: #fff;
+                background: rgba(138, 138, 255, 0.15);
+            }
+
+            nav a.covid {
+                color: #ff4d4d;
+            }
+
+            nav a.covid:hover {
+                background: rgba(255, 77, 77, 0.15);
+                color: #ff6b6b;
+            }
+
+            /* ── HERO / HEADER ── */
+            .hero {
+                text-align: center;
+                padding: 60px 20px 40px;
+                background: linear-gradient(180deg, #1a1a3e 0%, #0d0d1a 100%);
+            }
+
+            .hero h1 {
+                font-size: clamp(28px, 5vw, 52px);
+                font-weight: 800;
+                letter-spacing: -1px;
+                background: linear-gradient(135deg, #8a8aff, #ff6b9d);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 8px;
+            }
+
+            .hero p {
+                color: #888;
+                font-size: 16px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            /* ── CONTENEDOR PRINCIPAL ── */
+            .container {
+                max-width: 1300px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+
+            /* ── TARJETAS POR AÑO ── */
+            .year-card {
+                background: #151528;
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                border-radius: 16px;
+                padding: 30px;
+                margin-bottom: 30px;
+                transition: border-color 0.3s ease;
+            }
+
+            .year-card:hover {
+                border-color: rgba(138, 138, 255, 0.2);
+            }
+
+            .year-card.covid {
+                border-color: rgba(255, 77, 77, 0.3);
+            }
+
+            .year-card.covid:hover {
+                border-color: rgba(255, 77, 77, 0.5);
+            }
+
+            /* ── HEADING DE AÑO ── */
+            .year-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 20px;
+                flex-wrap: wrap;
+            }
+
+            .year-header h2 {
+                font-size: 26px;
+                font-weight: 700;
+                color: #fff;
+            }
+
+            .year-card.covid .year-header h2 {
+                color: #ff4d4d;
+            }
+
+            .badge-covid {
+                display: inline-block;
+                background: rgba(255, 77, 77, 0.15);
+                color: #ff6b6b;
+                font-size: 12px;
+                font-weight: 600;
+                padding: 3px 10px;
+                border-radius: 20px;
+                border: 1px solid rgba(255, 77, 77, 0.3);
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+            }
+
+            .clashfinder-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(138, 138, 255, 0.1);
+                color: #8a8aff;
+                font-size: 13px;
+                font-weight: 600;
+                padding: 5px 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                border: 1px solid rgba(138, 138, 255, 0.2);
+                transition: all 0.2s ease;
+            }
+
+            .clashfinder-link:hover {
+                background: rgba(138, 138, 255, 0.2);
+                color: #aaaaff;
+            }
+
+            .clashfinder-link img {
+                height: 16px;
+                width: 16px;
+            }
+
+            /* ── GRID DE IMÁGENES ── */
+            .image-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .image-item {
+                position: relative;
+                border-radius: 12px;
+                overflow: hidden;
+                background: #1a1a35;
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .image-item:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            }
+
+            .image-item a {
+                display: block;
+                text-decoration: none;
+            }
+
+            .image-item img {
+                width: 100%;
+                height: 420px;
+                object-fit: cover;
+                object-position: right;
+                display: block;
+                transition: transform 0.4s ease;
+            }
+
+            .image-item:hover img {
+                transform: scale(1.03);
+            }
+
+            .image-label {
+                padding: 10px 14px;
+                font-size: 13px;
+                font-weight: 600;
+                color: #aaa;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                text-align: center;
+                background: #151528;
+            }
+
+            .image-label.lineup { color: #8a8aff; }
+            .image-label.ciutat { color: #ff6b9d; }
+            .image-label.map { color: #4ecdc4; }
+
+            .image-item-map {
+                grid-column: span 2;
+            }
+
+
+            /* ── BOTÓN SCROLL TO TOP ── */
+            .scroll-top {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 46px;
+                height: 46px;
+                background: rgba(138, 138, 255, 0.2);
+                border: 1px solid rgba(138, 138, 255, 0.3);
+                border-radius: 50%;
+                color: #8a8aff;
+                font-size: 20px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                z-index: 99;
+            }
+
+            .scroll-top.visible {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-top:hover {
+                background: rgba(138, 138, 255, 0.35);
+                transform: translateY(-2px);
+            }
+
+            /* ── FOOTER ── */
+            footer {
+                text-align: center;
+                padding: 40px 20px;
+                color: #555;
+                font-size: 13px;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                margin-top: 20px;
+            }
+
+            /* ── RESPONSIVE ── */
+            @media (max-width: 768px) {
+                nav {
+                    padding: 10px 12px;
+                }
+
+                nav a {
+                    font-size: 13px;
+                    padding: 3px 7px;
+                }
+
+                .hero {
+                    padding: 40px 16px 30px;
+                }
+
+                .container {
+                    padding: 12px;
+                }
+
+                .year-card {
+                    padding: 20px 16px;
+                    margin-bottom: 20px;
+                }
+
+                .year-header h2 {
+                    font-size: 22px;
+                }
+
+                .image-grid {
+                    grid-template-columns: 1fr;
+                    gap: 14px;
+                }
+
+                .image-item img {
+                    height: 300px;
+                }
+
+                .image-item-map {
+                    grid-column: span 1;
+                }
+
+                .scroll-top {
+                    bottom: 20px;
+                    right: 20px;
+                    width: 40px;
+                    height: 40px;
+                    font-size: 18px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- NAV -->
+        <nav>
+            <div class="nav-links">
+                <a href="#ps2026">2026</a>
+                <a href="#ps2025">2025</a>
+                <a href="#ps2024">2024</a>
+                <a href="#ps2023">2023</a>
+                <a href="#ps2022">2022</a>
+                <a href="#ps2021" class="covid">2021</a>
+                <a href="#ps2020" class="covid">2020</a>
+                <a href="#ps2019">2019</a>
+                <a href="#ps2018">2018</a>
+                <a href="#ps2017">2017</a>
+                <a href="#ps2016">2016</a>
+                <a href="#ps2015">2015</a>
+                <a href="#ps2014">2014</a>
+                <a href="#ps2013">2013</a>
+                <a href="#ps2012">2012</a>
+                <a href="#ps2011">2011</a>
+                <a href="#ps2010">2010</a>
+                <a href="#ps2009">2009</a>
+                <a href="#ps2008">2008</a>
+                <a href="#ps2007">2007</a>
+                <a href="#ps2006">2006</a>
+                <a href="#ps2005">2005</a>
+                <a href="#ps2004">2004</a>
+                <a href="#ps2003">2003</a>
+                <a href="#ps2002">2002</a>
+                <a href="#ps2001">2001</a>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <header class="hero">
+            <h1>Primavera Sound Barcelona</h1>
+            <p>Lineups &middot; Maps &middot; Timetables</p>
+        </header>
+
+        <!-- CONTENIDO -->
+        <main class="container">
+
+            <!-- 2026 -->
+            <div class="year-card" id="ps2026">
+                <div class="year-header">
+                    <h2>2026</h2>
+                    <a href="https://clashfinder.com/s/ps26/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2026.jpg" target="_blank">
+                            <img src="img/c2026.jpg" alt="2026 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2026.webp" target="_blank">
+                            <img src="img/ciu2026.webp" alt="2026 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                   <div class="image-item image-item-map">
+                        <a href="img/2026.webp" target="_blank">
+                            <img src="img/2026.webp" alt="2026 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2025 -->
+            <div class="year-card" id="ps2025">
+                <div class="year-header">
+                    <h2>2025</h2>
+                    <a href="https://clashfinder.com/s/psb2025/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2025.jpg" target="_blank">
+                            <img src="img/c2025.jpg" alt="2025 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2025.jpg" target="_blank">
+                            <img src="img/ciu2025.jpg" alt="2025 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2025.webp" target="_blank">
+                            <img src="img/2025.webp" alt="2025 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 -->
+            <div class="year-card" id="ps2024">
+                <div class="year-header">
+                    <h2>2024</h2>
+                    <a href="https://clashfinder.com/s/ps24/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2024.jpeg" target="_blank">
+                            <img src="img/c2024.jpeg" alt="2024 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2024.jpg" target="_blank">
+                            <img src="img/ciu2024.jpg" alt="2024 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2024.jpg" target="_blank">
+                            <img src="img/2024.jpg" alt="2024 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2023 -->
+            <div class="year-card" id="ps2023">
+                <div class="year-header">
+                    <h2>2023</h2>
+                    <a href="https://clashfinder.com/s/ps2023/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2023.jpeg" target="_blank">
+                            <img src="img/c2023.jpeg" alt="2023 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2023.webp" target="_blank">
+                            <img src="img/ciu2023.webp" alt="2023 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2023.jpg" target="_blank">
+                            <img src="img/2023.jpg" alt="2023 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2022 -->
+            <div class="year-card" id="ps2022">
+                <div class="year-header">
+                    <h2>2022</h2>
+                    <a href="https://clashfinder.com/s/ps2022/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2022.jpeg" target="_blank">
+                            <img src="img/c2022.jpeg" alt="2022 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2022.jpg" target="_blank">
+                            <img src="img/ciu2022.jpg" alt="2022 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2022.jpg" target="_blank">
+                            <img src="img/2022.jpg" alt="2022 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2021 COVID -->
+            <div class="year-card covid" id="ps2021">
+                <div class="year-header">
+                    <h2>2021</h2>
+                    <span class="badge-covid">Cancelado - COVID-19</span>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/cf2021.webp" target="_blank">
+                            <img src="img/c2021.jpg" alt="2021 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2020 COVID -->
+            <div class="year-card covid" id="ps2020">
+                <div class="year-header">
+                    <h2>2020</h2>
+                    <span class="badge-covid">Cancelado - COVID-19</span>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/cf2020.jpg" target="_blank">
+                            <img src="img/c2020.jpg" alt="2020 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2019 -->
+            <div class="year-card" id="ps2019">
+                <div class="year-header">
+                    <h2>2019</h2>
+                    <a href="https://clashfinder.com/s/ps2k19/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2019.jpeg" target="_blank">
+                            <img src="img/c2019.jpeg" alt="2019 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2019.jpg" target="_blank">
+                            <img src="img/2019.jpg" alt="2019 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2018 -->
+            <div class="year-card" id="ps2018">
+                <div class="year-header">
+                    <h2>2018</h2>
+                    <a href="https://clashfinder.com/s/psmmxviii/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2018.jpeg" target="_blank">
+                            <img src="img/c2018.jpeg" alt="2018 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2018barris.jpg" target="_blank">
+                            <img src="img/2018barris.jpg" alt="2018 barris">
+                        </a>
+                        <div class="image-label ciutat">Barris</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2018.jpg" target="_blank">
+                            <img src="img/2018.jpg" alt="2018 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2017 -->
+            <div class="year-card" id="ps2017">
+                <div class="year-header">
+                    <h2>2017</h2>
+                    <a href="https://clashfinder.com/s/primavera2017/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2017.jpeg" target="_blank">
+                            <img src="img/c2017.jpeg" alt="2017 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2017barris.jpg" target="_blank">
+                            <img src="img/2017barris.jpg" alt="2017 barris">
+                        </a>
+                        <div class="image-label ciutat">Barris</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2017bars.jpg" target="_blank">
+                            <img src="img/2017bars.jpg" alt="2017 bars">
+                        </a>
+                        <div class="image-label ciutat">Bars</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2017.jpg" target="_blank">
+                            <img src="img/2017.jpg" alt="2017 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2016 -->
+            <div class="year-card" id="ps2016">
+                <div class="year-header">
+                    <h2>2016</h2>
+                    <a href="https://clashfinder.com/s/primaverasound16/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2016.jpeg" target="_blank">
+                            <img src="img/c2016.jpeg" alt="2016 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2016raval.jpg" target="_blank">
+                            <img src="img/2016raval.jpg" alt="2016 raval">
+                        </a>
+                        <div class="image-label ciutat">Raval/Clubs</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2016.jpg" target="_blank">
+                            <img src="img/2016.jpg" alt="2016 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2015 -->
+            <div class="year-card" id="ps2015">
+                <div class="year-header">
+                    <h2>2015</h2>
+                    <a href="https://clashfinder.com/s/psis15/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2015.jpeg" target="_blank">
+                            <img src="img/c2015.jpeg" alt="2015 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2015barris.png" target="_blank">
+                            <img src="img/2015barris.png" alt="2015 barris">
+                        </a>
+                        <div class="image-label ciutat">Barris</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/2015bars.jpg" target="_blank">
+                            <img src="img/2015bars.jpg" alt="2015 bars">
+                        </a>
+                        <div class="image-label ciutat">Bars</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2015.jpg" target="_blank">
+                            <img src="img/2015.jpg" alt="2015 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2014 -->
+            <div class="year-card" id="ps2014">
+                <div class="year-header">
+                    <h2>2014</h2>
+                    <a href="https://clashfinder.com/s/primaverasound14/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2014.jpeg" target="_blank">
+                            <img src="img/c2014.jpeg" alt="2014 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item">
+                        <a href="img/ciu2014.jpg" target="_blank">
+                            <img src="img/ciu2014.jpg" alt="2014 ciutat">
+                        </a>
+                        <div class="image-label ciutat">Ciutat</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2014.jpg" target="_blank">
+                            <img src="img/2014.jpg" alt="2014 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2013 -->
+            <div class="year-card" id="ps2013">
+                <div class="year-header">
+                    <h2>2013</h2>
+                    <a href="https://clashfinder.com/s/primavera2013/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2013.jpeg" target="_blank">
+                            <img src="img/c2013.jpeg" alt="2013 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2013.jpg" target="_blank">
+                            <img src="img/2013.jpg" alt="2013 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2012 -->
+            <div class="year-card" id="ps2012">
+                <div class="year-header">
+                    <h2>2012</h2>
+                    <a href="https://clashfinder.com/s/ps2012/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2012.jpeg" target="_blank">
+                            <img src="img/c2012.jpeg" alt="2012 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2012.gif" target="_blank">
+                            <img src="img/2012.gif" alt="2012 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2011 -->
+            <div class="year-card" id="ps2011">
+                <div class="year-header">
+                    <h2>2011</h2>
+                    <a href="https://clashfinder.com/s/prim11/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2011.jpeg" target="_blank">
+                            <img src="img/c2011.jpeg" alt="2011 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2011.jpg" target="_blank">
+                            <img src="img/2011.jpg" alt="2011 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2010 -->
+            <div class="year-card" id="ps2010">
+                <div class="year-header">
+                    <h2>2010</h2>
+                    <a href="https://clashfinder.com/s/ps2010/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2010.jpeg" target="_blank">
+                            <img src="img/c2010.jpeg" alt="2010 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2010.jpg" target="_blank">
+                            <img src="img/2010.jpg" alt="2010 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2009 -->
+            <div class="year-card" id="ps2009">
+                <div class="year-header">
+                    <h2>2009</h2>
+                    <a href="https://clashfinder.com/s/ps2009/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2009.jpeg" target="_blank">
+                            <img src="img/c2009.jpeg" alt="2009 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2009.jpg" target="_blank">
+                            <img src="img/2009.jpg" alt="2009 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2008 -->
+            <div class="year-card" id="ps2008">
+                <div class="year-header">
+                    <h2>2008</h2>
+                    <a href="https://clashfinder.com/s/ps2008/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2008.jpeg" target="_blank">
+                            <img src="img/c2008.jpeg" alt="2008 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2008.jpg" target="_blank">
+                            <img src="img/2008.jpg" alt="2008 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2007 -->
+            <div class="year-card" id="ps2007">
+                <div class="year-header">
+                    <h2>2007</h2>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2007.jpeg" target="_blank">
+                            <img src="img/c2007.jpeg" alt="2007 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                    <div class="image-item image-item-map">
+                        <a href="img/2007.jpg" target="_blank">
+                            <img src="img/2007.jpg" alt="2007 map">
+                        </a>
+                        <div class="image-label map">Mapa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2006 -->
+            <div class="year-card" id="ps2006">
+                <div class="year-header">
+                    <h2>2006</h2>
+                    <a href="https://clashfinder.com/s/ps2006/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2006.jpeg" target="_blank">
+                            <img src="img/c2006.jpeg" alt="2006 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2005 -->
+            <div class="year-card" id="ps2005">
+                <div class="year-header">
+                    <h2>2005</h2>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2005.jpeg" target="_blank">
+                            <img src="img/c2005.jpeg" alt="2005 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2004 -->
+            <div class="year-card" id="ps2004">
+                <div class="year-header">
+                    <h2>2004</h2>
+                    <a href="https://clashfinder.com/s/ps2004/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2004.jpeg" target="_blank">
+                            <img src="img/c2004.jpeg" alt="2004 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2003 -->
+            <div class="year-card" id="ps2003">
+                <div class="year-header">
+                    <h2>2003</h2>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2003.jpeg" target="_blank">
+                            <img src="img/c2003.jpeg" alt="2003 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2002 -->
+            <div class="year-card" id="ps2002">
+                <div class="year-header">
+                    <h2>2002</h2>
+                    <a href="https://clashfinder.com/s/primaverasound2002/" target="_blank" class="clashfinder-link">
+                        <img src="img/clash.png" alt=""> Timetable
+                    </a>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2002.jpeg" target="_blank">
+                            <img src="img/c2002.jpeg" alt="2002 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2001 -->
+            <div class="year-card" id="ps2001">
+                <div class="year-header">
+                    <h2>2001</h2>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <a href="img/c2001.jpeg" target="_blank">
+                            <img src="img/c2001.jpeg" alt="2001 lineup">
+                        </a>
+                        <div class="image-label lineup">Lineup</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            Primavera Sound Archive &middot; 2001 - 2025
+        </footer>
+
+        <!-- SCROLL TO TOP BUTTON -->
+        <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0})" aria-label="Volver arriba">&#9650;</button>
+
+        <script>
+            const btn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                btn.classList.toggle('visible', window.scrollY > 400);
+            });
+        </script>
+    </body>
+</html>
