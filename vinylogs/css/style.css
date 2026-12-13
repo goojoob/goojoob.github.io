@@ -1,0 +1,256 @@
+/* Vinylogs — web
+   Oscura como la app, con el dorado de su AccentColor (#FFD700). */
+
+:root {
+  --bg: #0b0b0d;
+  --bg-soft: #141418;
+  --card: #1b1b21;
+  --line: #2a2a33;
+  --text: #f2f2f5;
+  --muted: #a3a3ad;
+  --gold: #ffd700;
+  --gold-soft: rgba(255, 215, 0, 0.12);
+  --radius: 22px;
+  --max: 1120px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Cabecera ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 11, 13, 0.8);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.nav a { color: var(--muted); }
+.nav a:hover { color: var(--text); text-decoration: none; }
+.nav .lang { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+
+@media (max-width: 720px) {
+  .nav .hide-sm { display: none; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero { padding: 72px 0 48px; overflow: hidden; }
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-icon { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 24px; box-shadow: 0 10px 40px rgba(255, 215, 0, 0.15); }
+
+.hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+.hero h1 span { color: var(--gold); }
+.hero p.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+.badge-store {
+  display: inline-flex;
+  align-items: center;
+  height: 54px;
+}
+.badge-store img { height: 54px; width: auto; }
+/* Si aún no está el distintivo oficial, se ve este botón */
+.badge-store .fallback {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 54px; padding: 0 22px;
+  background: var(--text); color: #000; font-weight: 600;
+  border-radius: 12px;
+}
+.badge-store img + .fallback { display: none; }
+
+.small { font-size: 14px; color: var(--muted); }
+
+.hero-shot { justify-self: center; width: 100%; max-width: 330px; }
+
+@media (max-width: 860px) {
+  .hero { padding-top: 48px; }
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+  .hero-icon { margin-left: auto; margin-right: auto; }
+  .hero p.lead { margin-left: auto; margin-right: auto; }
+  .cta { justify-content: center; }
+  .hero-shot { max-width: 270px; }
+}
+
+/* ---------- Huecos de imagen ----------
+   Cada imagen va dentro de .shot. Mientras el archivo no exista, se ve el
+   recuadro con su nombre (el <img> se quita solo con onerror). */
+
+.shot {
+  position: relative;
+  aspect-ratio: 1242 / 2688; /* capturas de iPhone de la App Store */
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px dashed #3a3a46;
+}
+.shot.ipad { aspect-ratio: 2048 / 2732; border-radius: 24px; }
+
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shot:has(img) { border-color: transparent; }
+
+.shot .ph {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 16px; text-align: center;
+  color: var(--muted); font-size: 13px;
+}
+.shot .ph code { color: var(--gold); font-size: 12px; }
+
+/* ---------- Secciones ---------- */
+
+section { padding: 72px 0; }
+section.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+.eyebrow { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.01em; }
+.intro { color: var(--muted); max-width: 40em; margin: 0 0 40px; }
+
+/* Galería de capturas */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 260px);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 16px;
+}
+.gallery figure { margin: 0; scroll-snap-align: start; }
+.gallery figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
+
+/* Tarjetas de funciones */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.card .ico { font-size: 26px; line-height: 1; margin-bottom: 14px; }
+.card h3 { font-size: 18px; margin: 0 0 8px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.pro {
+  display: inline-block; margin-left: 6px; padding: 1px 7px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em; vertical-align: 2px;
+  color: #000; background: var(--gold); border-radius: 6px;
+}
+
+/* Bloque destacado con imagen al lado */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.split .shot { max-width: 300px; justify-self: center; width: 100%; }
+.split.ipad .shot { max-width: 420px; }
+.split ul { padding-left: 20px; color: var(--muted); }
+.split li { margin-bottom: 8px; }
+.split li strong { color: var(--text); font-weight: 600; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .split .shot { order: 2; }
+}
+
+/* Free y Pro */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.plans .card h3 { font-size: 22px; }
+.plans .card.gold { border-color: rgba(255, 215, 0, 0.5); background: linear-gradient(180deg, var(--gold-soft), var(--card) 60%); }
+.plans ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.plans li { margin-bottom: 6px; }
+@media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+
+/* Preguntas frecuentes */
+.faq details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+}
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; float: right; color: var(--gold); font-weight: 400; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { color: var(--muted); margin: 12px 0 0; }
+
+/* Llamada final */
+.final { text-align: center; }
+.final .hero-icon { margin: 0 auto 20px; }
+.final .cta { justify-content: center; }
+
+/* Pie */
+footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); }
+footer .legal { flex-basis: 100%; font-size: 12px; }
+
+/* ---------- Estantería (cabecera) ---------- */
+
+.shelf {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: clamp(170px, 24vw, 300px);
+  overflow: hidden;
+}
+.shelf img { height: 100%; width: auto; max-width: none; flex: none; }
+/* Funde la foto con el fondo por abajo */
+.shelf::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  background: linear-gradient(rgba(11, 11, 13, 0), var(--bg));
+}
+.shelf + .hero { padding-top: 24px; }
+
+/* ---------- Páginas de texto (privacidad) ---------- */
+
+.legal-page .wrap { max-width: 760px; }
+.legal-page h1 { font-size: clamp(32px, 5vw, 44px); margin: 0 0 6px; letter-spacing: -0.01em; }
+.legal-page h2 { font-size: 21px; margin: 36px 0 8px; }
+.legal-page p { color: var(--muted); margin: 0 0 12px; }
+.legal-page p strong { color: var(--text); }

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinylogs for Discogs – Vinyl Scrobble &amp; Stylus Life for iPhone, iPad and Mac</title>
+  <meta name="description" content="Vinylogs is the logbook for your turntable. Sync your Discogs collection, log every spin in one tap, scrobble to Last.fm, see your listening stats and know when to change your stylus. For iPhone, iPad and Mac.">
+  <link rel="canonical" href="https://goojoob.github.io/vinylogs/">
+  <link rel="alternate" hreflang="en" href="https://goojoob.github.io/vinylogs/">
+  <link rel="alternate" hreflang="es" href="https://goojoob.github.io/vinylogs/es/">
+  <link rel="alternate" hreflang="x-default" href="https://goojoob.github.io/vinylogs/">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+  <meta name="theme-color" content="#0b0b0d">
+
+  <!-- Banner de la App Store en Safari (iPhone/iPad) -->
+  <meta name="apple-itunes-app" content="app-id=1641764168">
+
+  <!-- Al compartir el enlace (Messages, WhatsApp, redes) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vinylogs for Discogs – your turntable's logbook">
+  <meta property="og:description" content="Log every spin, scrobble to Last.fm, see your listening stats and know when to change your stylus. Your Discogs collection, synced.">
+  <meta property="og:url" content="https://goojoob.github.io/vinylogs/">
+  <meta property="og:image" content="https://goojoob.github.io/vinylogs/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Datos estructurados: Google y los asistentes (ChatGPT…) entienden qué es la app -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vinylogs for Discogs",
+    "alternateName": "Vinylogs",
+    "description": "Vinyl collection app for Discogs users: play history, Last.fm scrobbling, listening stats, stylus life tracking, collection stats and value, Goldmine condition grading and iCloud sync.",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "iOS 18.0 or later, iPadOS 18.0 or later, macOS on Apple Silicon",
+    "url": "https://goojoob.github.io/vinylogs/",
+    "downloadUrl": "https://apps.apple.com/app/vinylogs-for-discogs/id1641764168",
+    "image": "https://goojoob.github.io/vinylogs/img/icon.png",
+    "inLanguage": ["en", "es", "de", "fr", "pt-BR", "nl", "it"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download. Vinylogs Pro is a one-time in-app purchase, no subscription." },
+    "author": { "@type": "Person", "name": "goojoob", "url": "https://goojoob.dev" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Do I need a Discogs account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app syncs all your records in moments." } },
+      { "@type": "Question", "name": "Can Vinylogs scrobble vinyl to Last.fm?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With Vinylogs Pro, logging a play also sends every track of the record to Last.fm with its timestamp." } },
+      { "@type": "Question", "name": "How does Vinylogs know when to change my stylus?", "acceptedAnswer": { "@type": "Answer", "text": "Every play you log adds its length to your stylus hours. Vinylogs compares them with your stylus's rated life and notifies you at 80% and 100%." } },
+      { "@type": "Question", "name": "Is Vinylogs free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free to download, with play history, local recommendations, notes, condition grading, backup and more. Vinylogs Pro is a one-time purchase, with no subscription." } },
+      { "@type": "Question", "name": "Does it work on iPad and Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vinylogs runs on iPhone, iPad and Macs with Apple Silicon, and Pro keeps your plays, styli and notes in sync with iCloud." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">Vinylogs</a>
+    <nav class="nav">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#pro">Pro</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Estantería de discos (la cabecera de la App Store). Las fotos encajan en cualquier orden:
+       se centra la 03 y se ven más o menos según el ancho de la pantalla -->
+  <div class="shelf" aria-hidden="true"><img src="img/shelf/04.jpg" alt=""><img src="img/shelf/05.jpg" alt=""><img src="img/shelf/01.jpg" alt=""><img src="img/shelf/02.jpg" alt=""><img src="img/shelf/03.jpg" alt=""><img src="img/shelf/04.jpg" alt=""><img src="img/shelf/05.jpg" alt=""><img src="img/shelf/01.jpg" alt=""><img src="img/shelf/02.jpg" alt=""></div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <img class="hero-icon" src="img/icon.png" alt="Vinylogs app icon">
+        <h1>Your turntable's <span>logbook</span></h1>
+        <p class="lead">Sync your Discogs collection, log every spin in one tap, scrobble to Last.fm, see your listening stats and know when to change your stylus.</p>
+        <div class="cta">
+          <a class="badge-store" href="https://apps.apple.com/app/vinylogs-for-discogs/id1641764168">
+            <img src="img/app-store-badge-en.svg" alt="Download on the App Store" onerror="this.remove()">
+            <span class="fallback"> Download on the App Store</span>
+          </a>
+          <span class="small">Free · iPhone, iPad &amp; Mac · iOS 18+</span>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="shot">
+          <div class="ph">Screenshot 1<code>img/screens/iphone-01.jpg</code></div>
+          <img src="img/screens/iphone-01.jpg" alt="Vinylogs play history: your turntable's logbook" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAPTURAS ========== -->
+  <section class="alt" id="screens">
+    <div class="wrap">
+      <p class="eyebrow">Take a look</p>
+      <h2>Made for people who dig</h2>
+      <p class="intro">Every screen built around how vinyl collectors actually listen, catalogue and rediscover their records.</p>
+      <div class="gallery">
+        <figure><div class="shot"><div class="ph">Screenshot 2<code>img/screens/iphone-02.jpg</code></div><img src="img/screens/iphone-02.jpg" alt="One tap to log a play" loading="lazy" onerror="this.remove()"></div></figure>
+        <figure><div class="shot"><div class="ph">Screenshot 5<code>img/screens/iphone-05.jpg</code></div><img src="img/screens/iphone-05.jpg" alt="Your year on vinyl" loading="lazy" onerror="this.remove()"></div></figure>
+        <figure><div class="shot"><div class="ph">Screenshot 6<code>img/screens/iphone-06.jpg</code></div><img src="img/screens/iphone-06.jpg" alt="Dig your crate in 3D" loading="lazy" onerror="this.remove()"></div></figure>
+        <figure><div class="shot"><div class="ph">Screenshot 7<code>img/screens/iphone-07.jpg</code></div><img src="img/screens/iphone-07.jpg" alt="Grade every record, M to P, just like Discogs" loading="lazy" onerror="this.remove()"></div></figure>
+        <figure><div class="shot"><div class="ph">Screenshot 8<code>img/screens/iphone-08.jpg</code></div><img src="img/screens/iphone-08.jpg" alt="Rediscover hidden gems" loading="lazy" onerror="this.remove()"></div></figure>
+        <figure><div class="shot"><div class="ph">Screenshot 9<code>img/screens/iphone-09.jpg</code></div><img src="img/screens/iphone-09.jpg" alt="Complete collection stats" loading="lazy" onerror="this.remove()"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ESCUCHA ========== -->
+  <section id="features">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Listening</p>
+        <h2>Every spin, remembered</h2>
+        <ul>
+          <li><strong>Play history.</strong> Log a record in one tap and look back at everything you've played.</li>
+          <li><strong>Last.fm scrobbling.</strong> Send every track to Last.fm with its timestamp as you log the play.</li>
+          <li><strong>Your history with each record.</strong> First and last play, how many times, for how long and its place among your most played.</li>
+          <li><strong>Needle time.</strong> Hours played, listening streak, how much of your collection you've played, most played records and artists, and achievements.</li>
+          <li><strong>Streak reminder.</strong> On a streak and nothing on the platter today? Vinylogs reminds you at the time you choose.</li>
+        </ul>
+      </div>
+      <div class="shot"><div class="ph">Screenshot 4<code>img/screens/iphone-04.jpg</code></div><img src="img/screens/iphone-04.jpg" alt="Needle time and listening stats" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <!-- ========== AGUJA ========== -->
+  <section class="alt">
+    <div class="wrap split">
+      <div class="shot"><div class="ph">Screenshot 3<code>img/screens/iphone-03.jpg</code></div><img src="img/screens/iphone-03.jpg" alt="Stylus care: remaining life and cost per hour" loading="lazy" onerror="this.remove()"></div>
+      <div>
+        <p class="eyebrow">Stylus care</p>
+        <h2>Know when to change your stylus</h2>
+        <p class="intro">A worn stylus damages your records. Vinylogs counts the hours of every play you log, so you always know how much life your stylus has left.</p>
+        <ul>
+          <li><strong>Remaining life</strong> based on your stylus's rated hours.</li>
+          <li><strong>Cost per hour</strong> of listening, from the price you paid.</li>
+          <li><strong>Wear alerts</strong> at 80% and 100%.</li>
+          <li><strong>History</strong> of every stylus you've used, and how much of it each record has worn.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COLECCIÓN ========== -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Your collection</p>
+      <h2>Your Discogs collection, like never before</h2>
+      <p class="intro">Sign in with Discogs and your whole collection is in your pocket in moments, with the details collectors care about.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">💿</div><h3>Seamless Discogs sync</h3><p>Your entire collection in moments, always up to date.</p></div>
+        <div class="card"><div class="ico">📦</div><h3>Visual crate digging</h3><p>Flip through your records in a 3D crate with full-resolution cover art.</p></div>
+        <div class="card"><div class="ico">🎲</div><h3>Random pick</h3><p>Can't decide what to play? Swipe and rediscover forgotten gems.</p></div>
+        <div class="card"><div class="ico">🏷️</div><h3>Notes &amp; condition</h3><p>Grade your vinyl with the Goldmine scale (M, NM, VG+…), the same as Discogs, and add personal notes.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Collection stats<span class="pro">PRO</span></h3><p>Top genres, styles, artists and labels, decades, growth, condition and the record you added on this day.</p></div>
+        <div class="card"><div class="ico">💰</div><h3>Collection value<span class="pro">PRO</span></h3><p>Estimated value of your collection from the Discogs Marketplace.</p></div>
+        <div class="card"><div class="ico">🔎</div><h3>Browse by label &amp; artist</h3><p>Explore your collection label by label or artist by artist.</p></div>
+        <div class="card"><div class="ico">✨</div><h3>Discover more music</h3><p>Records that truly fit the one you're viewing, from your collection and, with Pro, the whole Discogs catalog.</p></div>
+        <div class="card"><div class="ico">📅</div><h3>Your year on vinyl</h3><p>Your last 12 months: most played records and artists, needle time and what you added. Share it in one tap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EN TODAS PARTES ========== -->
+  <section class="alt">
+    <div class="wrap split ipad">
+      <div>
+        <p class="eyebrow">Everywhere</p>
+        <h2>On iPhone, iPad &amp; Mac</h2>
+        <ul>
+          <li><strong>iCloud sync</strong><span class="pro">PRO</span> keeps your plays, styli, favorites, notes and condition the same on all your devices.</li>
+          <li><strong>Side by side</strong> on iPad and iPhone Duo: your list and the selected record together.</li>
+          <li><strong>On your Mac</strong> with Apple Silicon.</li>
+          <li><strong>Backup</strong> your notes, conditions, favorites, plays and styli to a file.</li>
+          <li><strong>Share cards</strong> of your records for social media.</li>
+          <li><strong>In 7 languages:</strong> English, Spanish, German, French, Portuguese, Dutch and Italian.</li>
+        </ul>
+      </div>
+      <div class="shot ipad"><div class="ph">iPad screenshot<code>img/screens/ipad-10.jpg</code></div><img src="img/screens/ipad-10.jpg" alt="Vinylogs on iPad, synced with iCloud" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </section>
+
+  <!-- ========== FREE / PRO ========== -->
+  <section id="pro">
+    <div class="wrap">
+      <p class="eyebrow">Free &amp; Pro</p>
+      <h2>Free to start. Pro once, forever.</h2>
+      <p class="intro">Vinylogs is free to download. Vinylogs Pro is a one-time purchase: no subscription, no ads.</p>
+      <div class="plans">
+        <div class="card">
+          <h3>Free</h3>
+          <ul>
+            <li>Discogs collection sync</li>
+            <li>Play history</li>
+            <li>Your history with each record</li>
+            <li>Notes and condition grading</li>
+            <li>Browse by label and artist</li>
+            <li>Recommendations from your collection</li>
+            <li>12-month recap and share cards</li>
+            <li>Streak reminder and backup</li>
+            <li>3D crate with 20 records</li>
+          </ul>
+        </div>
+        <div class="card gold">
+          <h3>Pro <span class="pro">ONE-TIME</span></h3>
+          <ul>
+            <li>Last.fm scrobbling</li>
+            <li>Stylus care with wear alerts</li>
+            <li>Needle time stats and achievements</li>
+            <li>Detailed collection stats and value</li>
+            <li>iCloud sync across devices</li>
+            <li>Recommendations from all of Discogs</li>
+            <li>Unlimited 3D crate, favorites and sorting</li>
+            <li>HD cover art</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="alt faq" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions</h2>
+      <details><summary>Do I need a Discogs account?</summary><p>Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app syncs all your records in moments.</p></details>
+      <details><summary>Can Vinylogs scrobble vinyl to Last.fm?</summary><p>Yes. With Vinylogs Pro, logging a play also sends every track of the record to Last.fm with its timestamp. If Last.fm fails, your play is saved anyway.</p></details>
+      <details><summary>How does Vinylogs know when to change my stylus?</summary><p>Every play you log adds its length to your stylus hours. Vinylogs compares them with your stylus's rated life and notifies you at 80% and 100%.</p></details>
+      <details><summary>Is Vinylogs free?</summary><p>Yes, it's free to download, with play history, notes, condition grading, recommendations from your collection, backup and more. Vinylogs Pro is a one-time purchase, with no subscription.</p></details>
+      <details><summary>Does it work on iPad and Mac?</summary><p>Yes. Vinylogs runs on iPhone, iPad and Macs with Apple Silicon, and Pro keeps your plays, styli and notes in sync with iCloud.</p></details>
+      <details><summary>Where is my data stored?</summary><p>On your device and, if you turn on iCloud sync, in your own private iCloud. Your Discogs and Last.fm sign-ins are kept in the iOS Keychain.</p></details>
+    </div>
+  </section>
+
+  <!-- ========== FINAL ========== -->
+  <section class="final">
+    <div class="wrap">
+      <img class="hero-icon" src="img/icon.png" alt="">
+      <h2>Rediscover the ritual of vinyl</h2>
+      <p class="intro" style="margin-left:auto;margin-right:auto">Whether you're a seasoned collector or just starting out.</p>
+      <div class="cta">
+        <a class="badge-store" href="https://apps.apple.com/app/vinylogs-for-discogs/id1641764168">
+          <img src="img/app-store-badge-en.svg" alt="Download on the App Store" onerror="this.remove()">
+          <span class="fallback"> Download on the App Store</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 goojoob</span>
+    <nav>
+      <a href="mailto:goojoob@goojoob.dev">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://goojoob.dev">goojoob.dev</a>
+    </nav>
+    <p class="legal">Vinylogs is an independent app and is not affiliated with Discogs or Last.fm. Discogs and Last.fm are trademarks of their respective owners. Apple, the Apple logo, iPhone, iPad and Mac are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
