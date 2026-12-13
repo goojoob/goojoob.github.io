@@ -269,3 +269,20 @@ footer .legal { flex-basis: 100%; font-size: 12px; }
   border: 1px solid var(--line);
   background: #000;
 }
+
+/* ---------- Cómo funciona ---------- */
+
+.steps-section { padding-top: 24px; text-align: center; }
+.steps {
+  list-style: none; margin: 40px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  text-align: left;
+}
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--gold-soft); color: var(--gold);
+  font-weight: 700;
+}
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
