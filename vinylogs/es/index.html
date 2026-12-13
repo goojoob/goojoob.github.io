@@ -99,6 +99,16 @@
     </div>
   </section>
 
+  <!-- ========== VÍDEO (el de la App Store, sin sonido, en bucle) ========== -->
+  <section class="video-section">
+    <div class="wrap">
+      <p class="eyebrow">Míralo en acción</p>
+      <h2>Tu colección, en movimiento</h2>
+      <p class="intro">Registra escuchas, pasa discos en tu caja y mira tus estadísticas, todo desde tu colección de Discogs.</p>
+      <video class="preview" src="../video/preview.mp4" poster="../video/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo de Vinylogs: historial de escuchas, caja de discos en 3D y estadísticas"></video>
+    </div>
+  </section>
+
   <!-- ========== CAPTURAS ========== -->
   <section class="alt" id="capturas">
     <div class="wrap">
@@ -272,5 +282,10 @@
   </div>
 </footer>
 
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+  }
+</script>
 </body>
 </html>
