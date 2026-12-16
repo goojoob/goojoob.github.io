@@ -47,7 +47,8 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "¿Necesito una cuenta de Discogs?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Vinylogs lee tu colección de Discogs: inicias sesión con tu cuenta y la app sincroniza todos tus discos en un momento." } },
-      { "@type": "Question", "name": "¿Vinylogs hace scrobble de vinilos a Last.fm?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Con Vinylogs Pro, al registrar una escucha se envía también cada pista del disco a Last.fm con su hora." } },
+      { "@type": "Question", "name": "¿Vinylogs hace scrobble de vinilos a Last.fm?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Con Vinylogs Pro, al registrar una escucha se envía también a Last.fm cada pista que escuchas, con su hora." } },
+      { "@type": "Question", "name": "¿Puedo registrar solo una cara del disco?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. En la lista de pistas marca lo que escuchas: una cara entera con un toque o unas canciones sueltas. Se registra solo eso, con su tiempo de aguja, y solo eso va a Last.fm." } },
       { "@type": "Question", "name": "¿Cómo sabe Vinylogs cuándo cambiar la aguja?", "acceptedAnswer": { "@type": "Answer", "text": "Cada escucha que registras suma su duración a las horas de tu aguja. Vinylogs las compara con la vida estimada de la aguja y te avisa al 80 % y al 100 %." } },
       { "@type": "Question", "name": "¿Vinylogs es gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, se descarga gratis, con historial de escuchas, recomendaciones de tu colección, notas, condición, copia de seguridad y más. Vinylogs Pro es una compra única, sin suscripción." } },
       { "@type": "Question", "name": "¿Funciona en iPad y Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Vinylogs funciona en iPhone, iPad y Mac con chip de Apple (M1 o posterior), y con Pro tus escuchas, agujas y notas se sincronizan con iCloud." } }
@@ -146,6 +147,7 @@
         <h2>Cada disco que pinchas, recordado</h2>
         <ul>
           <li><strong>Historial de escuchas.</strong> Registra un disco con un toque y repasa todo lo que has escuchado.</li>
+          <li><strong>Una cara o unas canciones.</strong> ¿Solo has puesto una cara? Marca lo que escuchas y se registra solo eso, con su tiempo y en Last.fm.</li>
           <li><strong>Scrobble a Last.fm.</strong> Envía cada pista a Last.fm con su hora al registrar la escucha.</li>
           <li><strong>Tu historia con cada disco.</strong> Primera y última escucha, cuántas veces, cuánto tiempo y su puesto entre tus más escuchados.</li>
           <li><strong>Tiempo de aguja.</strong> Horas escuchadas, racha, cuánto de tu colección has escuchado y qué hace mucho que no suena, discos y artistas más escuchados, los géneros que escuchas frente a los que tienes, y logros.</li>
@@ -186,6 +188,7 @@
           <li><strong>¿Dudas con un grado?</strong> Pulsa «?» y verás qué significa cada uno.</li>
           <li><strong>Notas personales:</strong> la edición, la funda, los defectos, quién te lo regaló…</li>
           <li><strong>Califica desde la lista</strong> deslizando el disco, y fíltrala por condición o por los que te quedan por catalogar.</li>
+          <li><strong>Cataloga uno a uno:</strong> elige «Sin catalogar» en el filtro y toca «Catalogar uno a uno». Un toque por grado y al siguiente.</li>
           <li><strong>Busca en tus notas</strong>, además de en títulos y artistas.</li>
           <li><strong>Cuánto de tu colección está calificado</strong> y en qué estado, en tus estadísticas.</li>
         </ul>
@@ -201,8 +204,8 @@
       <h2>Tu colección de Discogs como nunca la habías visto</h2>
       <p class="intro">Inicia sesión con Discogs y tendrás toda tu colección en el bolsillo en un momento, con los detalles que importan a un coleccionista.</p>
       <div class="grid">
-        <div class="card"><div class="ico">💿</div><h3>Sincronización con Discogs</h3><p>Toda tu colección en un momento, siempre al día.</p></div>
-        <div class="card"><div class="ico">📦</div><h3>Caja de discos en 3D</h3><p>Pasa tus discos como en una tienda, con portadas a máxima resolución.</p></div>
+        <div class="card"><div class="ico">💿</div><h3>Sincronización con Discogs</h3><p>Toda tu colección en un momento, siempre al día, con el detalle de cada edición: formato, números de catálogo y fecha de publicación.</p></div>
+        <div class="card"><div class="ico">📦</div><h3>Caja de discos en 3D</h3><p>Pasa tus discos como en una tienda, con portadas a máxima resolución, también en iPad y Mac.</p></div>
         <div class="card"><div class="ico">🎲</div><h3>Disco al azar</h3><p>¿No sabes qué poner? Desliza y redescubre joyas olvidadas.</p></div>
         <div class="card"><div class="ico">📝</div><h3>Búsqueda completa</h3><p>Encuentra cualquier disco por título, artista o tus propias notas, con o sin tildes.</p></div>
         <div class="card"><div class="ico">📊</div><h3>Estadísticas de la colección</h3><p>Géneros, estilos, artistas y sellos principales, décadas, crecimiento, condición, tu año coleccionando frente al anterior y el disco que añadiste tal día como hoy.</p></div>
@@ -281,7 +284,8 @@
       <p class="eyebrow">Preguntas</p>
       <h2>Preguntas frecuentes</h2>
       <details><summary>¿Necesito una cuenta de Discogs?</summary><p>Sí. Vinylogs lee tu colección de Discogs: inicias sesión con tu cuenta y la app sincroniza todos tus discos en un momento.</p></details>
-      <details><summary>¿Vinylogs hace scrobble de vinilos a Last.fm?</summary><p>Sí. Con Vinylogs Pro, al registrar una escucha se envía también cada pista del disco a Last.fm con su hora. Si Last.fm falla, la escucha se guarda igual.</p></details>
+      <details><summary>¿Vinylogs hace scrobble de vinilos a Last.fm?</summary><p>Sí. Con Vinylogs Pro, al registrar una escucha se envía también a Last.fm cada pista que escuchas, con su hora. Si Last.fm falla, la escucha se guarda igual.</p></details>
+      <details><summary>¿Puedo registrar solo una cara del disco?</summary><p>Sí. En la lista de pistas marca lo que escuchas: una cara entera con un toque o unas canciones sueltas. Se registra solo eso, con su tiempo de aguja, y solo eso va a Last.fm.</p></details>
       <details><summary>¿Cómo sabe Vinylogs cuándo cambiar la aguja?</summary><p>Cada escucha que registras suma su duración a las horas de tu aguja. Vinylogs las compara con la vida estimada de la aguja y te avisa al 80 % y al 100 %.</p></details>
       <details><summary>¿Vinylogs es gratis?</summary><p>Sí, se descarga gratis, con historial de escuchas, notas, condición, recomendaciones de tu colección, copia de seguridad y más. Vinylogs Pro es una compra única, sin suscripción.</p></details>
       <details><summary>¿Funciona en iPad y Mac?</summary><p>Sí. Vinylogs funciona en iPhone, iPad y Mac con chip de Apple (M1 o posterior), y con Pro tus escuchas, agujas y notas se sincronizan con iCloud.</p></details>
