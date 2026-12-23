@@ -49,7 +49,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Do I need a Discogs account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app syncs all your records in moments." } },
+      { "@type": "Question", "name": "Do I need a Discogs account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app brings in all your records. If you have a lot of them, the first sync may take a few minutes." } },
       { "@type": "Question", "name": "Can Vinylogs scrobble vinyl to Last.fm?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With Vinylogs Pro, logging a play also sends every track you play to Last.fm with its timestamp." } },
       { "@type": "Question", "name": "Can I log just one side of a record?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the tracklist, tick what you play: a whole side in one tap or a few tracks. Only that is logged, with its needle time, and only that goes to Last.fm." } },
       { "@type": "Question", "name": "How does Vinylogs know when to change my stylus?", "acceptedAnswer": { "@type": "Answer", "text": "Every play you log adds its length to your stylus hours. Vinylogs compares them with your stylus's rated life and notifies you at 80% and 100%." } },
@@ -122,7 +122,7 @@
       <p class="eyebrow">How it works</p>
       <h2>Three steps, and every spin counts</h2>
       <ol class="steps">
-        <li class="card"><span class="step-num">1</span><h3>Connect Discogs</h3><p>Sign in with your Discogs account and your whole collection is in the app in moments.</p></li>
+        <li class="card"><span class="step-num">1</span><h3>Connect Discogs</h3><p>Sign in with your Discogs account and your whole collection is in the app.</p></li>
         <li class="card"><span class="step-num">2</span><h3>Log what you play</h3><p>Put a record on and tap “Log Play”. If you like, it goes to Last.fm too.</p></li>
         <li class="card"><span class="step-num">3</span><h3>See your stats</h3><p>Needle time, streaks, your most played records and how much life your stylus has left.</p></li>
       </ol>
@@ -157,6 +157,7 @@
           <li><strong>Last.fm scrobbling.</strong> Send every track to Last.fm with its timestamp as you log the play.</li>
           <li><strong>Your history with each record.</strong> First and last play, how many times, for how long and its place among your most played. Share it on a card.</li>
           <li><strong>Listening stats.</strong> Needle time month by month, listening streak, how much of your collection you've played and what hasn't spun in a while, most played records and artists of all time or recent months, the genres you play versus the ones you own, and achievements.</li>
+          <li><strong>The ones you've never played.</strong> Tap “Play one you've never heard” and Vinylogs picks a record from your collection you haven't logged yet.</li>
           <li><strong>Streak reminder.</strong> On a streak and nothing on the platter today? Vinylogs reminds you at the time you choose.</li>
         </ul>
       </div>
@@ -208,14 +209,14 @@
     <div class="wrap">
       <p class="eyebrow">Your collection</p>
       <h2>Your Discogs collection, like never before</h2>
-      <p class="intro">Sign in with Discogs and your whole collection is in your pocket in moments, with the details collectors care about.</p>
+      <p class="intro">Sign in with Discogs and your whole collection is in your pocket, with the details collectors care about.</p>
       <div class="grid">
-        <div class="card"><div class="ico">💿</div><h3>Seamless Discogs sync</h3><p>Your entire collection in moments, always up to date, with the details of each pressing: format, catalog numbers and release date.</p></div>
+        <div class="card"><div class="ico">💿</div><h3>Seamless Discogs sync</h3><p>Your entire collection, brought up to date with one tap, with the details of each pressing: format, catalog numbers and release date.</p></div>
         <div class="card"><div class="ico">📦</div><h3>Visual crate digging</h3><p>Flip through your records in a 3D crate with full-resolution cover art, on iPad and Mac too.</p></div>
         <div class="card"><div class="ico">🎲</div><h3>Random pick</h3><p>Can't decide what to play? Swipe and rediscover forgotten gems.</p></div>
         <div class="card"><div class="ico">📝</div><h3>Search everything</h3><p>Find any record by title, artist or your own notes, no matter the accents.</p></div>
         <div class="card"><div class="ico">📊</div><h3>Collection stats</h3><p>Top genres, styles, artists and labels, decades, growth, condition, your year collecting compared with last year and the record you added on this day.</p></div>
-        <div class="card"><div class="ico">🎂</div><h3>Anniversaries</h3><p>The records in your collection turning 10, 25, 50 or more years since their release this year.</p></div>
+        <div class="card"><div class="ico">🎂</div><h3>Anniversaries</h3><p>The records in your collection turning 10, 25, 50 or more this year, based on the year of your pressing.</p></div>
         <div class="card"><div class="ico">🏆</div><h3>Collection achievements</h3><p>Levels for records, decades, labels and how much of your collection is catalogued, each with the date you reached it.</p></div>
         <div class="card"><div class="ico">⭐</div><h3>Favorites &amp; sorting</h3><p>Mark your favorite records and sort your collection by artist, title, year, label or date added.</p></div>
         <div class="card"><div class="ico">💰</div><h3>Collection value</h3><p>Estimated value of your collection from the Discogs Marketplace.</p></div>
@@ -303,7 +304,7 @@
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
       <h2>Questions</h2>
-      <details><summary>Do I need a Discogs account?</summary><p>Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app syncs all your records in moments.</p></details>
+      <details><summary>Do I need a Discogs account?</summary><p>Yes. Vinylogs reads your collection from Discogs: you sign in with your Discogs account and the app brings in all your records. If you have a lot of them, the first sync may take a few minutes.</p></details>
       <details><summary>Can Vinylogs scrobble vinyl to Last.fm?</summary><p>Yes. With Vinylogs Pro, logging a play also sends every track you play to Last.fm with its timestamp. If Last.fm fails, your play is saved anyway.</p></details>
       <details><summary>Can I log just one side of a record?</summary><p>Yes. In the tracklist, tick what you play: a whole side in one tap or a few tracks. Only that is logged, with its needle time, and only that goes to Last.fm.</p></details>
       <details><summary>How does Vinylogs know when to change my stylus?</summary><p>Every play you log adds its length to your stylus hours. Vinylogs compares them with your stylus's rated life and notifies you at 80% and 100%.</p></details>
